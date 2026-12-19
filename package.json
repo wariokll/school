@@ -8,11 +8,13 @@
     "lint": "eslint src vite.config.ts",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
-    "build": "vite build"
+    "build": "vite build",
+    "prebuild": "vitest run src/tasks/truth-check/scene.test.ts"
   },
   "dependencies": {
     "react": "19.2.0",
-    "react-dom": "19.2.0"
+    "react-dom": "19.2.0",
+    "zod": "4.1.13"
   },
   "devDependencies": {
     "@eslint/js": "9.39.1",

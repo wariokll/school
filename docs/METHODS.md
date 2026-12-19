@@ -1,0 +1,7 @@
+# Методика первого среза
+- [Harvard Center on the Developing Child, Executive Function Activities Guide](https://developingchild.harvard.edu/resources/handouts-tools/activities-guide-enhancing-and-practicing-executive-function-skills/): один признак для начала, затем правила и последовательности. Источник подхода, не подтверждение эффективности этого продукта.
+- [IES What Works Clearinghouse: Organizing Instruction and Study to Improve Student Learning](https://ies.ed.gov/ncee/wwc/PracticeGuide/1): пример перед самостоятельной практикой, визуальное и словесное пояснения показывают одно и то же.
+- [Education Endowment Foundation: Teacher Feedback to Improve Pupil Learning](https://educationendowmentfoundation.org.uk/education-evidence/guidance-reports/feedback): обратная связь указывает, что проверить, и даёт повторить попытку.
+- [University of Canterbury: CS Unplugged, Kidbots](https://www.csunplugged.org/en/topics/kidbots/): бесплатный материал о проверяемых маршрутах. Рисунки, слова, правила и иллюстрации для нашего урока написаны с нуля.
+
+Это практика наблюдения за формой, числом и порядком, не диагностика интеллекта. Вводное занятие не заменяет ни один из шести жанров MVP. Содержимое хранится в JSON: три взаимосвязанных варианта на карточку, явный ключ и объяснение. Время прохождения приблизительное. Баллы не показываются на карточках; звёзды отмечают завершение и самостоятельные ответы, подсказки всё равно позволяют завершить занятие. В этом срезе сохранены лучшая оценка, серия и награда; прерванная попытка начинается заново.
