@@ -9,7 +9,7 @@
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
     "build": "vite build",
-    "prebuild": "vitest run src/tasks/truth-check/scene.test.ts"
+    "prebuild": "vitest run src/content/curriculum.test.ts src/tasks/truth-check/scene.test.ts"
   },
   "dependencies": {
     "react": "19.2.0",

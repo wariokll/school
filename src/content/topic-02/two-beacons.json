@@ -1,0 +1,297 @@
+{
+  "schemaVersion": 1,
+  "id": "two-beacons",
+  "title": "Два маячка",
+  "intro": "Фонарик показывает порядок огней. Запомни его и повтори без спешки.",
+  "estimatedMinutes": 5,
+  "tasks": [
+    {
+      "id": "two-beacons-01",
+      "genre": "light-sequence",
+      "difficulty": 1,
+      "instruction": "Первый огонь",
+      "hint": "Можно посмотреть цепочку ещё раз.",
+      "config": {
+        "levels": [
+          {
+            "sequence": [
+              "amber-circle",
+              "violet-star"
+            ],
+            "hint": "Назови про себя первый маячок, потом второй."
+          },
+          {
+            "sequence": [
+              "amber-circle",
+              "green-triangle",
+              "violet-star"
+            ],
+            "hint": "Если один маячок показан дважды, нажми на него два раза."
+          },
+          {
+            "sequence": [
+              "amber-circle",
+              "green-triangle",
+              "violet-star",
+              "blue-square",
+              "amber-circle"
+            ],
+            "hint": "Можно запомнить сначала два сигнала, потом ещё три."
+          }
+        ]
+      }
+    },
+    {
+      "id": "two-beacons-02",
+      "genre": "light-sequence",
+      "difficulty": 1,
+      "instruction": "Обратный путь",
+      "hint": "Можно посмотреть цепочку ещё раз.",
+      "config": {
+        "levels": [
+          {
+            "sequence": [
+              "violet-star",
+              "amber-circle"
+            ],
+            "hint": "Назови про себя первый маячок, потом второй."
+          },
+          {
+            "sequence": [
+              "violet-star",
+              "amber-circle",
+              "green-triangle"
+            ],
+            "hint": "Если один маячок показан дважды, нажми на него два раза."
+          },
+          {
+            "sequence": [
+              "violet-star",
+              "blue-square",
+              "amber-circle",
+              "green-triangle",
+              "violet-star"
+            ],
+            "hint": "Можно запомнить сначала два сигнала, потом ещё три."
+          }
+        ]
+      }
+    },
+    {
+      "id": "two-beacons-03",
+      "genre": "light-sequence",
+      "difficulty": 1,
+      "instruction": "Два одинаковых сигнала",
+      "hint": "Можно посмотреть цепочку ещё раз.",
+      "config": {
+        "levels": [
+          {
+            "sequence": [
+              "green-triangle",
+              "blue-square"
+            ],
+            "hint": "Назови про себя первый маячок, потом второй."
+          },
+          {
+            "sequence": [
+              "green-triangle",
+              "green-triangle",
+              "amber-circle"
+            ],
+            "hint": "Если один маячок показан дважды, нажми на него два раза."
+          },
+          {
+            "sequence": [
+              "green-triangle",
+              "green-triangle",
+              "amber-circle",
+              "violet-star",
+              "blue-square"
+            ],
+            "hint": "Можно запомнить сначала два сигнала, потом ещё три."
+          }
+        ]
+      }
+    },
+    {
+      "id": "two-beacons-04",
+      "genre": "light-sequence",
+      "difficulty": 1,
+      "instruction": "Когда огонь возвращается",
+      "hint": "Можно посмотреть цепочку ещё раз.",
+      "config": {
+        "levels": [
+          {
+            "sequence": [
+              "blue-square",
+              "green-triangle"
+            ],
+            "hint": "Назови про себя первый маячок, потом второй."
+          },
+          {
+            "sequence": [
+              "violet-star",
+              "green-triangle",
+              "violet-star"
+            ],
+            "hint": "Если один маячок показан дважды, нажми на него два раза."
+          },
+          {
+            "sequence": [
+              "violet-star",
+              "amber-circle",
+              "violet-star",
+              "blue-square",
+              "violet-star"
+            ],
+            "hint": "Можно запомнить сначала два сигнала, потом ещё три."
+          }
+        ]
+      }
+    },
+    {
+      "id": "two-beacons-05",
+      "genre": "light-sequence",
+      "difficulty": 1,
+      "instruction": "Взгляни на середину",
+      "hint": "Можно посмотреть цепочку ещё раз.",
+      "config": {
+        "levels": [
+          {
+            "sequence": [
+              "amber-circle",
+              "green-triangle"
+            ],
+            "hint": "Назови про себя первый маячок, потом второй."
+          },
+          {
+            "sequence": [
+              "amber-circle",
+              "violet-star",
+              "amber-circle"
+            ],
+            "hint": "Если один маячок показан дважды, нажми на него два раза."
+          },
+          {
+            "sequence": [
+              "amber-circle",
+              "violet-star",
+              "blue-square",
+              "blue-square",
+              "green-triangle"
+            ],
+            "hint": "Можно запомнить сначала два сигнала, потом ещё три."
+          }
+        ]
+      }
+    },
+    {
+      "id": "two-beacons-06",
+      "genre": "light-sequence",
+      "difficulty": 1,
+      "instruction": "Взгляни на конец",
+      "hint": "Можно посмотреть цепочку ещё раз.",
+      "config": {
+        "levels": [
+          {
+            "sequence": [
+              "blue-square",
+              "violet-star"
+            ],
+            "hint": "Назови про себя первый маячок, потом второй."
+          },
+          {
+            "sequence": [
+              "green-triangle",
+              "amber-circle",
+              "amber-circle"
+            ],
+            "hint": "Если один маячок показан дважды, нажми на него два раза."
+          },
+          {
+            "sequence": [
+              "blue-square",
+              "green-triangle",
+              "amber-circle",
+              "amber-circle",
+              "violet-star"
+            ],
+            "hint": "Можно запомнить сначала два сигнала, потом ещё три."
+          }
+        ]
+      }
+    },
+    {
+      "id": "two-beacons-07",
+      "genre": "light-sequence",
+      "difficulty": 1,
+      "instruction": "Маячки на пристани",
+      "hint": "Можно посмотреть цепочку ещё раз.",
+      "config": {
+        "levels": [
+          {
+            "sequence": [
+              "green-triangle",
+              "amber-circle"
+            ],
+            "hint": "Назови про себя первый маячок, потом второй."
+          },
+          {
+            "sequence": [
+              "violet-star",
+              "violet-star",
+              "green-triangle"
+            ],
+            "hint": "Если один маячок показан дважды, нажми на него два раза."
+          },
+          {
+            "sequence": [
+              "green-triangle",
+              "violet-star",
+              "green-triangle",
+              "amber-circle",
+              "blue-square"
+            ],
+            "hint": "Можно запомнить сначала два сигнала, потом ещё три."
+          }
+        ]
+      }
+    },
+    {
+      "id": "two-beacons-08",
+      "genre": "light-sequence",
+      "difficulty": 1,
+      "instruction": "Финальная доставка",
+      "hint": "Можно посмотреть цепочку ещё раз.",
+      "config": {
+        "levels": [
+          {
+            "sequence": [
+              "violet-star",
+              "blue-square"
+            ],
+            "hint": "Назови про себя первый маячок, потом второй."
+          },
+          {
+            "sequence": [
+              "amber-circle",
+              "green-triangle",
+              "green-triangle"
+            ],
+            "hint": "Если один маячок показан дважды, нажми на него два раза."
+          },
+          {
+            "sequence": [
+              "blue-square",
+              "blue-square",
+              "violet-star",
+              "amber-circle",
+              "green-triangle"
+            ],
+            "hint": "Можно запомнить сначала два сигнала, потом ещё три."
+          }
+        ]
+      }
+    }
+  ]
+}
