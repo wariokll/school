@@ -1,30 +1,20 @@
 import { z } from 'zod'
 import { contentId,parseLesson,type Lesson } from './lesson-schema'
 import ordered from './catalog.json'
-import { truthSchema } from '../tasks/truth-check/scene'
-import { findStampsSchema } from '../tasks/find-stamps'
-import { sortMailSchema } from '../tasks/sort-mail'
-import { lightSequenceSchema } from '../tasks/light-sequence'
-import { findChangeSchema } from '../tasks/find-change'
-import { routePathSchema } from '../tasks/route-path'
-import { rotateSignSchema } from '../tasks/rotate-sign'
-import type { ZodType } from 'zod'
-const genres = new Map<string,ZodType>([['truth-check',truthSchema], ['find-stamps',findStampsSchema],
-  ['sort-mail',sortMailSchema],['light-sequence',lightSequenceSchema],['find-change',findChangeSchema],
-  ['route-path',routePathSchema],['rotate-sign',rotateSignSchema]])
-const metaSchema=z.strictObject({id:contentId,topic:z.string().max(64),teaser:z.string().max(140),requires:contentId.nullable()})
+import { genres } from './genre-schemas'
+const metaSchema=z.strictObject({id:contentId,topic:z.string().max(64),teaser:z.string().max(140),requires:contentId.nullable(),title:z.string().min(1).max(48),path:z.string().regex(/^\.\/topic-[0-9]{2}\/[a-z0-9-]+\.json$/)})
 const catalog=z.array(metaSchema).min(1).parse(ordered)
 const discovered=import.meta.glob('./topic-*/*.json',{import:'default',eager:true})
-const lessons=new Map<string,Lesson>()
-for(const raw of Object.values(discovered)) {
+const lessons=new Map<string,Lesson>(), paths=new Map<string,string>()
+for(const [path,raw] of Object.entries(discovered)) {
   const validated=parseLesson(raw,genres)
   if(lessons.has(validated.id))throw Error('Duplicate lesson: '+validated.id)
   if(validated.tasks.length!==8)throw Error('Current runner requires exactly eight tasks: '+validated.id)
-  lessons.set(validated.id,validated)
+  lessons.set(validated.id,validated); paths.set(validated.id,path)
 }
 const seen=new Set<string>()
 for(const entry of catalog){
-  if(seen.has(entry.id)||entry.requires!==null&&!seen.has(entry.requires)||!lessons.has(entry.id))throw Error('Invalid lesson order: '+entry.id)
+  if(seen.has(entry.id)||entry.requires!==null&&!seen.has(entry.requires)||paths.get(entry.id)!==entry.path||lessons.get(entry.id)?.title!==entry.title)throw Error('Invalid lesson order: '+entry.id)
   seen.add(entry.id)
 }
 if(lessons.size!==seen.size||catalog[0].id!=='postal-check')throw Error('Catalog and source lessons do not agree')

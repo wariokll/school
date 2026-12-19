@@ -3,96 +3,128 @@
     "id": "postal-check",
     "topic": "",
     "teaser": "",
-    "requires": null
+    "requires": null,
+    "path": "./topic-01/postal-check.json",
+    "title": "Проверка почтовых меток"
   },
   {
     "id": "stamp-shape",
     "topic": "Причал меток",
     "teaser": "Проверь форму и рисунок почтовых марок.",
-    "requires": "postal-check"
+    "requires": "postal-check",
+    "path": "./topic-01/stamp-shape.json",
+    "title": "Форма марки"
   },
   {
     "id": "sort-address",
     "topic": "Причал меток",
     "teaser": "Найди нужный лоток для посылки.",
-    "requires": "stamp-shape"
+    "requires": "stamp-shape",
+    "path": "./topic-01/sort-address.json",
+    "title": "Сверяем адреса"
   },
   {
     "id": "pack-by-rule",
     "topic": "Причал меток",
     "teaser": "Подбери лотки для свёртков.",
-    "requires": "sort-address"
+    "requires": "sort-address",
+    "path": "./topic-01/pack-by-rule.json",
+    "title": "Упаковка по правилу"
   },
   {
     "id": "double-mark",
     "topic": "Причал меток",
     "teaser": "Проверь все подходящие марки.",
-    "requires": "pack-by-rule"
+    "requires": "pack-by-rule",
+    "path": "./topic-01/double-mark.json",
+    "title": "Двойная примета"
   },
   {
     "id": "parcel-for-ferry",
     "topic": "Причал меток",
     "teaser": "Отправь паром с почтой.",
-    "requires": "double-mark"
+    "requires": "double-mark",
+    "path": "./topic-01/parcel-for-ferry.json",
+    "title": "Посылка на паром"
   },
   {
     "id": "two-beacons",
     "topic": "Двор фонарей",
     "teaser": "Запомни порядок маячков.",
-    "requires": "postal-check"
+    "requires": "postal-check",
+    "path": "./topic-02/two-beacons.json",
+    "title": "Два маячка"
   },
   {
     "id": "familiar-windows",
     "topic": "Двор фонарей",
     "teaser": "Узнай знакомые окна.",
-    "requires": "two-beacons"
+    "requires": "two-beacons",
+    "path": "./topic-02/familiar-windows.json",
+    "title": "Знакомые окна"
   },
   {
     "id": "who-went-dark",
     "topic": "Двор фонарей",
     "teaser": "Посмотри, что поменялось в окнах.",
-    "requires": "two-beacons"
+    "requires": "two-beacons",
+    "path": "./topic-02/who-went-dark.json",
+    "title": "Кто погас"
   },
   {
     "id": "signals-in-order",
     "topic": "Двор фонарей",
     "teaser": "Повтори сигналы по порядку.",
-    "requires": "who-went-dark"
+    "requires": "who-went-dark",
+    "path": "./topic-02/signals-in-order.json",
+    "title": "Сигналы по порядку"
   },
   {
     "id": "night-delivery",
     "topic": "Двор фонарей",
     "teaser": "Доставь почту вечером, сверяясь с огнями.",
-    "requires": "signals-in-order"
+    "requires": "signals-in-order",
+    "path": "./topic-02/night-delivery.json",
+    "title": "Ночная доставка"
   },
   {
     "id": "route-cell",
     "topic": "Тропы мельниц",
     "teaser": "Проведи почтальона от причала к ящику.",
-    "requires": "postal-check"
+    "requires": "postal-check",
+    "path": "./topic-03/route-cell.json",
+    "title": "Клетка за клеткой"
   },
   {
     "id": "turn-sign",
     "topic": "Тропы мельниц",
     "teaser": "Сверь клетки таблички с образцом.",
-    "requires": "route-cell"
+    "requires": "route-cell",
+    "path": "./topic-03/turn-sign.json",
+    "title": "Поверни табличку"
   },
   {
     "id": "two-turns",
     "topic": "Тропы мельниц",
     "teaser": "Передай знак правильной стороной.",
-    "requires": "turn-sign"
+    "requires": "turn-sign",
+    "path": "./topic-03/two-turns.json",
+    "title": "Два поворота"
   },
   {
     "id": "around-flowerbed",
     "topic": "Тропы мельниц",
     "teaser": "Найди проход вокруг клумбы.",
-    "requires": "two-turns"
+    "requires": "two-turns",
+    "path": "./topic-03/around-flowerbed.json",
+    "title": "Обойди клумбу"
   },
   {
     "id": "map-delivery",
     "topic": "Тропы мельниц",
     "teaser": "Сочетай маршрут и таблички.",
-    "requires": "around-flowerbed"
+    "requires": "around-flowerbed",
+    "path": "./topic-03/map-delivery.json",
+    "title": "Доставка по карте"
   }
 ]

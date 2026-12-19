@@ -2,8 +2,9 @@ import { createSchoolAudio } from '../audio'
 import { useEffect, useRef, useState } from 'react'
 import { createRun, runReducer, TASKS_PER_LESSON } from '../engine/run'
 import { Board,getCard,postalLesson } from '../tasks/truth-check/scene'
-import { blankProgress,readProgress,recordFinish,writeProgress } from '../storage/browser'
-import { curriculum,getLesson,lessonMap } from '../content/curriculum'
+import { blankProgress,recordFinish } from '../storage/browser'
+import { createIndexedProgress } from '../storage/indexed-progress'
+import { courseMap,loadLesson,lessonMap } from '../content/course-map'
 import { rotateSignSchema,rotateSignTask,type Rotation } from '../tasks/rotate-sign'
 import { routePathSchema,routePathTask,type RouteDirection } from '../tasks/route-path'
 import { findChangeSchema,findChangeTask } from '../tasks/find-change'
@@ -30,17 +31,19 @@ function Jay() {
   </svg>
 }
 
-function loadInitial() {
-  try { return readProgress(window.localStorage) } catch { return {kind:'invalid'} as const }
-}
-
 export function App() {
   const [audio] = useState(()=>createSchoolAudio())
   const [hasVoice,setHasVoice] = useState(()=>audio.hasLocalVoice())
   const [spokenFeedback,setSpokenFeedback] = useState('')
-  const [saved] = useState(loadInitial)
+  const [disk] = useState(()=>createIndexedProgress())
+  const [saved] = useState(()=>disk.readImmediate())
   const [progress,setProgress] = useState<Progress>(saved.kind==='ready' ? saved.progress : blankProgress())
-  const [storageNotice, setStorageNotice] = useState(saved.kind==='invalid'||saved.kind==='unsupported')
+  const [storageNotice, setStorageNotice] = useState('')
+  const revision=useRef(0)
+  const [loaded,setLoaded]=useState(postalLesson)
+  const [loadNotice,setLoadNotice]=useState('')
+  const [loading,setLoading]=useState(false)
+  const loadToken=useRef(0)
   const [run,setRun] = useState(()=>createRun(postalLesson.id,progress.settings.mode))
   const runLive = useRef(run)
   const progressLive = useRef(progress)
@@ -49,7 +52,7 @@ export function App() {
   const [hint,setHint] = useState(false)
   const [answer,setAnswer] = useState<boolean|null>(null)
   const { task,card } = getCard(run.taskIndex, run.difficulty)
-  const lesson=getLesson(run.lessonId)
+  const lesson=loaded
   const current=lesson.tasks[run.taskIndex]
   const stamps=current?.genre==='find-stamps'?findStampsSchema.parse(current.config):null
   const parcel=current?.genre==='sort-mail'?sortMailSchema.parse(current.config):null
@@ -63,12 +66,33 @@ export function App() {
   useEffect(()=>{heading.current?.focus();audio.stop()},[audio,run.phase,run.taskIndex])
   useEffect(()=>audio.onVoicesChanged(()=>setHasVoice(audio.hasLocalVoice())),[audio])
   useEffect(()=>{audio.setEffectsEnabled(progress.settings.sound)},[audio,progress.settings.sound])
+  useEffect(()=>{
+    let here=true
+    const base=revision.current
+    void disk.read().then(result=>{
+      if(!here||revision.current!==base)return
+      if(result.kind==='ready'){
+        progressLive.current=result.progress
+        setProgress(result.progress)
+        setStorageNotice('')
+      }else if(result.kind==='invalid'||result.kind==='unsupported')
+        setStorageNotice('Не удалось прочитать прежний прогресс. Защищённые записи не будут заменены.')
+    })
+    return ()=>{here=false}
+  },[disk])
+
 
   function save(next: Progress) {
     progressLive.current=next
     setProgress(next)
-    if (saved.kind==='invalid'||saved.kind==='unsupported') return
-    try { writeProgress(window.localStorage,next) } catch { setStorageNotice(true) }
+    const turn=++revision.current
+    void disk.write(next).then(out=>{
+      if(revision.current!==turn)return
+      const healthy=out.fallback==='saved'||out.mirror==='saved'
+      setStorageNotice(healthy?'':'Не удалось сохранить новый прогресс на этом устройстве. Занятие можно продолжить.')
+    }).catch(()=>{
+      if(revision.current===turn)setStorageNotice('Не удалось сохранить новый прогресс. Играть можно и без сохранения.')
+    })
   }
   function apply(action: Parameters<typeof runReducer>[1]) {
     const prev = runLive.current
@@ -87,9 +111,22 @@ export function App() {
     return true
   }
   function start(mode: AgeMode,id=postalLesson.id) {
-    save({...progressLive.current,settings:{...progressLive.current.settings,mode}})
-    runLive.current=createRun(id,mode)
-    setHint(false); setAnswer(null); apply({type:'start'})
+    if(loading)return
+    setLoadNotice('')
+    const token=++loadToken.current
+    function openLesson(target:typeof postalLesson) {
+      if(loadToken.current!==token)return
+      setLoaded(target);setLoading(false)
+      save({...progressLive.current,settings:{...progressLive.current.settings,mode}})
+      runLive.current=createRun(id,mode)
+      setHint(false); setAnswer(null); apply({type:'start'})
+    }
+    if(id===loaded.id){openLesson(loaded);return}
+    if(id===postalLesson.id){openLesson(postalLesson);return}
+    setLoading(true)
+    void loadLesson(id).then(openLesson).catch(()=>{
+      if(loadToken.current===token){setLoading(false);setLoadNotice('Не получилось открыть урок. Можно повторить попытку.')}
+    })
   }
   function nextCard() {
     setSpokenFeedback('')
@@ -138,10 +175,10 @@ export function App() {
   }
   const best = progress.completed[postalLesson.id]??0
   const currentCompletions=progress.completed
-  const listing=curriculum.slice(1).map((entry,index)=>{
-    const info=lessonMap[entry.id]??{topic:'Почта островов ветра',teaser:entry.intro,requires:'postal-check'}
-    const topicNumber=curriculum.slice(1,index+2).filter(other=>lessonMap[other.id]?.topic===info.topic).length
-    const prerequisite=getLesson(info.requires??'postal-check')
+  const listing=courseMap.slice(1).map((entry,index)=>{
+    const info=lessonMap[entry.id]??{topic:'Почта островов ветра',teaser:entry.teaser,requires:'postal-check'}
+    const topicNumber=courseMap.slice(1,index+2).filter(other=>lessonMap[other.id]?.topic===info.topic).length
+    const prerequisite=courseMap.find(entry=>entry.id===(info.requires??'postal-check'))??courseMap[0]
     const unlocked=Boolean(currentCompletions[info.requires??'postal-check'])
     return {entry,info,topicNumber,prerequisite,unlocked,best:currentCompletions[entry.id]??0}
   })
@@ -161,7 +198,8 @@ export function App() {
         if(current.settings.narration)audio.stop()
       }}>{progress.settings.narration?'Озвучка включена':'Озвучка выключена'}</button>:<p>Локального русского голоса нет. Все инструкции видны на экране.</p>}
     </div></details>
-    {storageNotice && <p className="storage-note" role="status">Не удалось сохранить прогресс на этом устройстве. Занятие можно пройти, прежние данные не изменятся.</p>}
+    {(loading||loadNotice) && <p className="storage-note" role="status">{loadNotice||'Открываю урок…'}</p>}
+    {storageNotice && <p className="storage-note" role="status">{storageNotice}</p>}
     <main>
       {run.phase==='intro' && <div className="map">
         <section className="map-lead" aria-labelledby="map-title">
@@ -188,7 +226,7 @@ export function App() {
             <p>{unlocked?info.teaser:entry.id==='stamp-shape'?'Откроется после вводного занятия.':'Откроется после урока «'+prerequisite.title+'».'}</p>
             {best>0 && <p className="best">Лучший результат за «{entry.title}»: {best} из 3 звёзд</p>}
           </div>
-          {unlocked && <div className="level-select"><button className="primary" type="button" onClick={()=>start(progress.settings.mode,entry.id)}>Играть: {entry.title}</button></div>}
+          {unlocked && <div className="level-select"><button className="primary" type="button" disabled={loading} onClick={()=>start(progress.settings.mode,entry.id)}>Играть: {entry.title}</button></div>}
         </section>)}
         {progress.artifacts.length>0&&<section aria-label="Коллекция" className="island-card collection">
           <span className="island-number" aria-hidden="true">✦</span><div className="island-info"><h2>Коллекция</h2>

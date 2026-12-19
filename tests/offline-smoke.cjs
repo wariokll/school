@@ -109,6 +109,10 @@ async function smoke() {
     await page.reload({ waitUntil: 'load' })
     await page.getByText('Нет сети. Уроки доступны офлайн.').waitFor()
     assert.deepEqual(await page.evaluate(() => JSON.parse(localStorage.getItem('wind-islands.school.v1'))), stored)
+    const lessonChunk=page.waitForResponse(r=>r.url().includes('/assets/stamp-shape-')&&r.status()===200)
+    await page.getByRole('button',{name:'Играть: Форма марки',exact:true}).click()
+    assert.equal((await lessonChunk).fromServiceWorker(),true)
+    await page.getByRole('heading',{name:'Найди подходящие марки'}).waitFor()
     assert.deepEqual(external, [])
     assert(requests.includes('/school/island-post-sw.js'))
 
