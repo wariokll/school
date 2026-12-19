@@ -2,7 +2,9 @@ import { useEffect, useRef, useState } from 'react'
 import { createRun, runReducer, TASKS_PER_LESSON } from '../engine/run'
 import { Board,getCard,postalLesson } from '../tasks/truth-check/scene'
 import { blankProgress,readProgress,recordFinish,writeProgress } from '../storage/browser'
-import type { AgeMode } from '../engine/contracts'
+import { curriculum,getLesson } from '../content/curriculum'
+import { findStampsSchema,findStampsTask } from '../tasks/find-stamps'
+import type { AgeMode,TaskContext } from '../engine/contracts'
 import type { Progress } from '../storage/progress-schema'
 
 function Jay() {
@@ -36,6 +38,10 @@ export function App() {
   const [hint,setHint] = useState(false)
   const [answer,setAnswer] = useState<boolean|null>(null)
   const { task,card } = getCard(run.taskIndex, run.difficulty)
+  const lesson=getLesson(run.lessonId)
+  const current=lesson.tasks[run.taskIndex]
+  const stamps=current?.genre==='find-stamps'?findStampsSchema.parse(current.config):null
+  const context:TaskContext={mode:run.mode,difficulty:run.difficulty,attempt:run.attempt,signal:new AbortController().signal}
 
   useEffect(()=>{ heading.current?.focus() },[run.phase,run.taskIndex])
 
@@ -51,12 +57,12 @@ export function App() {
     if(next===prev) return false
     runLive.current=next; setRun(next)
     if(prev.phase!=='complete' && next.phase==='complete' && next.stars!==null)
-      save(recordFinish(progressLive.current,postalLesson.id,next.stars))
+      save(recordFinish(progressLive.current,next.lessonId,next.stars))
     return true
   }
-  function start(mode: AgeMode) {
+  function start(mode: AgeMode,id=postalLesson.id) {
     save({...progressLive.current,settings:{...progressLive.current.settings,mode}})
-    runLive.current=createRun(postalLesson.id,mode)
+    runLive.current=createRun(id,mode)
     setHint(false); setAnswer(null); apply({type:'start'})
   }
   function nextCard() {
@@ -68,7 +74,14 @@ export function App() {
   function backToMap() {
     leaveDialog.current?.close(); setHint(false); setAnswer(null); apply({type:'leave'})
   }
+  function checkStamps(ids:readonly string[]) {
+    if(!stamps)return
+    const checked=findStampsTask.validate(stamps,ids,context)
+    apply({type:'answer',taskIndex:run.taskIndex,result:checked.kind})
+  }
   const best = progress.completed[postalLesson.id]??0
+  const second=curriculum[1]
+  const stampBest=progress.completed[second.id]??0
   return <div className="course">
     <header className="course-header">
       <span className="wordmark"><span aria-hidden="true">✦</span> Почта островов ветра</span>
@@ -94,6 +107,14 @@ export function App() {
             <button type="button" className="secondary" onClick={()=>start('senior')}>Играть<span>8–10 лет</span></button>
           </div>
         </section>
+        <section className="island-card" aria-labelledby="stamp-title">
+          <span className="island-number" aria-hidden="true">02</span>
+          <div className="island-info"><div className="eyebrow dark">ПРИЧАЛ МЕТОК · УРОК 1</div>
+            <h2 id="stamp-title">{second.title}</h2><p>{best?'Проверь форму и рисунок почтовых марок.':'Откроется после вводного занятия.'}</p>
+            {stampBest>0 && <p className="best">Лучший результат за «Форму марки»: {stampBest} из 3 звёзд</p>}
+          </div>
+          {best>0 && <div className="level-select"><button className="primary" type="button" onClick={()=>start(progress.settings.mode,second.id)}>Играть: Форма марки</button></div>}
+        </section>
         <p className="map-caption">♥ Без аккаунта. Результаты остаются на этом устройстве.</p>
       </div>}
       {run.phase==='playing' && <section className="session" aria-labelledby="card-title">
@@ -104,18 +125,21 @@ export function App() {
         </div>
         <div className="task-card">
           <p className="eyebrow dark">{run.taskIndex===0?'РАЗМИНКА':'ПОЧТОВАЯ КАРТОЧКА'}</p>
-          <p className="instruction">{task.instruction}</p>
-          <h1 id="card-title" ref={heading} tabIndex={-1}>{card.statement}</h1>
+          <p className="instruction">{stamps?current.instruction:task.instruction}</p>
+          <h1 id="card-title" ref={heading} tabIndex={-1}>{stamps?'Найди подходящие марки':card.statement}</h1>
+          {stamps?<div key={current.id} className="stamp-panel" inert={run.feedback==='correct'}>
+             {findStampsTask.render(stamps,context,checkStamps)}
+          </div>:<>
           {card.rule && <p className="rule">{card.rule}</p>}
           <Board items={card.board} arrows={task.id==='path'||task.id==='order'}/>
           <div className="answers">
             {([true,false] as const).map(value=><button type="button" key={String(value)}
               disabled={run.feedback==='correct'} className={'answer'+(answer===value?' answer--picked':'')}
               onClick={()=>pick(value)}><span aria-hidden="true">{value?'✓':'≠'}</span>{value?'Правда':'Ложь'}</button>)}
-          </div>
+          </div></>}
           <div className="feedback" aria-live="polite">
-            {run.feedback==='correct' ? <p><strong>Верно!</strong> {card.why}</p> :
-              run.feedback==='retry' || hint ? <p><strong>{run.feedback==='retry'?'Попробуй ещё раз.':'Подсказка.'}</strong> {card.hint}</p> :
+            {run.feedback==='correct' ? <p><strong>Верно!</strong> {stamps?'Ты отметил все подходящие марки.':card.why}</p> :
+              run.feedback==='retry' || hint ? <p><strong>{run.feedback==='retry'?'Попробуй ещё раз.':'Подсказка.'}</strong> {stamps?findStampsTask.hint(stamps,context):card.hint}</p> :
               <p>{run.taskIndex===0?'На разминке можно сразу открыть подсказку.':'Выбирай без спешки.'}</p>}
           </div>
           <div className="task-controls">
@@ -133,7 +157,7 @@ export function App() {
         </div>
         <p>Наклейка «Первая доставка» в твоей коллекции.</p>
         <div className="result-actions"><button type="button" className="primary" onClick={backToMap}>На карту</button>
-          <button type="button" className="secondary" onClick={()=>start(run.mode)}>Играть ещё</button></div>
+          <button type="button" className="secondary" onClick={()=>start(run.mode,run.lessonId)}>Играть ещё</button></div>
       </section>}
     </main>
     <dialog ref={leaveDialog} className="leave-modal" aria-labelledby="leave-title">

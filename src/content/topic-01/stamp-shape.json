@@ -1,0 +1,1017 @@
+{
+  "schemaVersion": 1,
+  "id": "stamp-shape",
+  "title": "Форма марки",
+  "intro": "Прежде чем грузить конверты на лодку, выбери все марки по знаку почты.",
+  "estimatedMinutes": 6,
+  "tasks": [
+    {
+      "id": "stamp-shape-01",
+      "genre": "find-stamps",
+      "difficulty": 1,
+      "instruction": "Первые конверты",
+      "hint": "Сверь каждую марку с правилом над полем.",
+      "config": {
+        "levels": [
+          {
+            "stamps": [
+              {
+                "id": "a",
+                "shape": "circle",
+                "stripes": 0
+              },
+              {
+                "id": "b",
+                "shape": "star",
+                "stripes": 0
+              },
+              {
+                "id": "c",
+                "shape": "circle",
+                "stripes": 1
+              },
+              {
+                "id": "d",
+                "shape": "triangle",
+                "stripes": 2
+              }
+            ],
+            "rule": {
+              "shape": "circle"
+            },
+            "hint": "Смотри на край марки. Полоски здесь не важны."
+          },
+          {
+            "stamps": [
+              {
+                "id": "a",
+                "shape": "circle",
+                "stripes": 0
+              },
+              {
+                "id": "b",
+                "shape": "circle",
+                "stripes": 1
+              },
+              {
+                "id": "c",
+                "shape": "star",
+                "stripes": 1
+              },
+              {
+                "id": "d",
+                "shape": "triangle",
+                "stripes": 2
+              },
+              {
+                "id": "e",
+                "shape": "square",
+                "stripes": 1
+              },
+              {
+                "id": "f",
+                "shape": "star",
+                "stripes": 2
+              }
+            ],
+            "rule": {
+              "stripes": 1
+            },
+            "hint": "Смотри только на полоски. На пустой марке их ноль."
+          },
+          {
+            "stamps": [
+              {
+                "id": "a",
+                "shape": "circle",
+                "stripes": 0
+              },
+              {
+                "id": "b",
+                "shape": "circle",
+                "stripes": 1
+              },
+              {
+                "id": "c",
+                "shape": "star",
+                "stripes": 1
+              },
+              {
+                "id": "d",
+                "shape": "circle",
+                "stripes": 2
+              },
+              {
+                "id": "e",
+                "shape": "triangle",
+                "stripes": 1
+              },
+              {
+                "id": "f",
+                "shape": "square",
+                "stripes": 0
+              },
+              {
+                "id": "g",
+                "shape": "circle",
+                "stripes": 1
+              },
+              {
+                "id": "h",
+                "shape": "star",
+                "stripes": 2
+              }
+            ],
+            "rule": {
+              "shape": "circle",
+              "stripes": 1
+            },
+            "hint": "Найди нужную форму, затем проверь полоски на каждой марке."
+          }
+        ]
+      }
+    },
+    {
+      "id": "stamp-shape-02",
+      "genre": "find-stamps",
+      "difficulty": 1,
+      "instruction": "Пачка с причала",
+      "hint": "Сверь каждую марку с правилом над полем.",
+      "config": {
+        "levels": [
+          {
+            "stamps": [
+              {
+                "id": "a",
+                "shape": "star",
+                "stripes": 2
+              },
+              {
+                "id": "b",
+                "shape": "triangle",
+                "stripes": 0
+              },
+              {
+                "id": "c",
+                "shape": "square",
+                "stripes": 1
+              },
+              {
+                "id": "d",
+                "shape": "triangle",
+                "stripes": 1
+              }
+            ],
+            "rule": {
+              "shape": "triangle"
+            },
+            "hint": "Смотри на край марки. Полоски здесь не важны."
+          },
+          {
+            "stamps": [
+              {
+                "id": "a",
+                "shape": "circle",
+                "stripes": 0
+              },
+              {
+                "id": "b",
+                "shape": "triangle",
+                "stripes": 2
+              },
+              {
+                "id": "c",
+                "shape": "star",
+                "stripes": 1
+              },
+              {
+                "id": "d",
+                "shape": "square",
+                "stripes": 2
+              },
+              {
+                "id": "e",
+                "shape": "circle",
+                "stripes": 2
+              },
+              {
+                "id": "f",
+                "shape": "triangle",
+                "stripes": 0
+              }
+            ],
+            "rule": {
+              "stripes": 2
+            },
+            "hint": "Смотри только на полоски. На пустой марке их ноль."
+          },
+          {
+            "stamps": [
+              {
+                "id": "a",
+                "shape": "star",
+                "stripes": 1
+              },
+              {
+                "id": "b",
+                "shape": "triangle",
+                "stripes": 2
+              },
+              {
+                "id": "c",
+                "shape": "star",
+                "stripes": 2
+              },
+              {
+                "id": "d",
+                "shape": "circle",
+                "stripes": 0
+              },
+              {
+                "id": "e",
+                "shape": "star",
+                "stripes": 0
+              },
+              {
+                "id": "f",
+                "shape": "square",
+                "stripes": 2
+              },
+              {
+                "id": "g",
+                "shape": "star",
+                "stripes": 2
+              },
+              {
+                "id": "h",
+                "shape": "triangle",
+                "stripes": 1
+              }
+            ],
+            "rule": {
+              "shape": "star",
+              "stripes": 2
+            },
+            "hint": "Найди нужную форму, затем проверь полоски на каждой марке."
+          }
+        ]
+      }
+    },
+    {
+      "id": "stamp-shape-03",
+      "genre": "find-stamps",
+      "difficulty": 1,
+      "instruction": "Утренние марки",
+      "hint": "Сверь каждую марку с правилом над полем.",
+      "config": {
+        "levels": [
+          {
+            "stamps": [
+              {
+                "id": "a",
+                "shape": "square",
+                "stripes": 0
+              },
+              {
+                "id": "b",
+                "shape": "circle",
+                "stripes": 1
+              },
+              {
+                "id": "c",
+                "shape": "square",
+                "stripes": 2
+              },
+              {
+                "id": "d",
+                "shape": "star",
+                "stripes": 0
+              }
+            ],
+            "rule": {
+              "shape": "square"
+            },
+            "hint": "Смотри на край марки. Полоски здесь не важны."
+          },
+          {
+            "stamps": [
+              {
+                "id": "a",
+                "shape": "square",
+                "stripes": 0
+              },
+              {
+                "id": "b",
+                "shape": "circle",
+                "stripes": 1
+              },
+              {
+                "id": "c",
+                "shape": "star",
+                "stripes": 0
+              },
+              {
+                "id": "d",
+                "shape": "triangle",
+                "stripes": 2
+              },
+              {
+                "id": "e",
+                "shape": "square",
+                "stripes": 1
+              },
+              {
+                "id": "f",
+                "shape": "circle",
+                "stripes": 0
+              }
+            ],
+            "rule": {
+              "stripes": 0
+            },
+            "hint": "Смотри только на полоски. На пустой марке их ноль."
+          },
+          {
+            "stamps": [
+              {
+                "id": "a",
+                "shape": "triangle",
+                "stripes": 0
+              },
+              {
+                "id": "b",
+                "shape": "triangle",
+                "stripes": 1
+              },
+              {
+                "id": "c",
+                "shape": "star",
+                "stripes": 0
+              },
+              {
+                "id": "d",
+                "shape": "square",
+                "stripes": 2
+              },
+              {
+                "id": "e",
+                "shape": "circle",
+                "stripes": 0
+              },
+              {
+                "id": "f",
+                "shape": "triangle",
+                "stripes": 0
+              },
+              {
+                "id": "g",
+                "shape": "triangle",
+                "stripes": 2
+              },
+              {
+                "id": "h",
+                "shape": "star",
+                "stripes": 1
+              }
+            ],
+            "rule": {
+              "shape": "triangle",
+              "stripes": 0
+            },
+            "hint": "Найди нужную форму, затем проверь полоски на каждой марке."
+          }
+        ]
+      }
+    },
+    {
+      "id": "stamp-shape-04",
+      "genre": "find-stamps",
+      "difficulty": 1,
+      "instruction": "Марки из склада",
+      "hint": "Сверь каждую марку с правилом над полем.",
+      "config": {
+        "levels": [
+          {
+            "stamps": [
+              {
+                "id": "a",
+                "shape": "circle",
+                "stripes": 0
+              },
+              {
+                "id": "b",
+                "shape": "star",
+                "stripes": 1
+              },
+              {
+                "id": "c",
+                "shape": "triangle",
+                "stripes": 2
+              },
+              {
+                "id": "d",
+                "shape": "star",
+                "stripes": 0
+              }
+            ],
+            "rule": {
+              "shape": "star"
+            },
+            "hint": "Смотри на край марки. Полоски здесь не важны."
+          },
+          {
+            "stamps": [
+              {
+                "id": "a",
+                "shape": "star",
+                "stripes": 1
+              },
+              {
+                "id": "b",
+                "shape": "circle",
+                "stripes": 0
+              },
+              {
+                "id": "c",
+                "shape": "triangle",
+                "stripes": 1
+              },
+              {
+                "id": "d",
+                "shape": "square",
+                "stripes": 2
+              },
+              {
+                "id": "e",
+                "shape": "circle",
+                "stripes": 1
+              },
+              {
+                "id": "f",
+                "shape": "star",
+                "stripes": 0
+              }
+            ],
+            "rule": {
+              "stripes": 1
+            },
+            "hint": "Смотри только на полоски. На пустой марке их ноль."
+          },
+          {
+            "stamps": [
+              {
+                "id": "a",
+                "shape": "square",
+                "stripes": 1
+              },
+              {
+                "id": "b",
+                "shape": "circle",
+                "stripes": 2
+              },
+              {
+                "id": "c",
+                "shape": "star",
+                "stripes": 0
+              },
+              {
+                "id": "d",
+                "shape": "square",
+                "stripes": 2
+              },
+              {
+                "id": "e",
+                "shape": "triangle",
+                "stripes": 0
+              },
+              {
+                "id": "f",
+                "shape": "square",
+                "stripes": 2
+              },
+              {
+                "id": "g",
+                "shape": "square",
+                "stripes": 0
+              },
+              {
+                "id": "h",
+                "shape": "triangle",
+                "stripes": 1
+              }
+            ],
+            "rule": {
+              "shape": "square",
+              "stripes": 2
+            },
+            "hint": "Найди нужную форму, затем проверь полоски на каждой марке."
+          }
+        ]
+      }
+    },
+    {
+      "id": "stamp-shape-05",
+      "genre": "find-stamps",
+      "difficulty": 1,
+      "instruction": "Подойдёт только нужная",
+      "hint": "Сверь каждую марку с правилом над полем.",
+      "config": {
+        "levels": [
+          {
+            "stamps": [
+              {
+                "id": "a",
+                "shape": "triangle",
+                "stripes": 0
+              },
+              {
+                "id": "b",
+                "shape": "circle",
+                "stripes": 1
+              },
+              {
+                "id": "c",
+                "shape": "star",
+                "stripes": 0
+              },
+              {
+                "id": "d",
+                "shape": "square",
+                "stripes": 2
+              }
+            ],
+            "rule": {
+              "shape": "circle"
+            },
+            "hint": "Смотри на край марки. Полоски здесь не важны."
+          },
+          {
+            "stamps": [
+              {
+                "id": "a",
+                "shape": "star",
+                "stripes": 2
+              },
+              {
+                "id": "b",
+                "shape": "square",
+                "stripes": 0
+              },
+              {
+                "id": "c",
+                "shape": "circle",
+                "stripes": 1
+              },
+              {
+                "id": "d",
+                "shape": "triangle",
+                "stripes": 0
+              },
+              {
+                "id": "e",
+                "shape": "square",
+                "stripes": 1
+              },
+              {
+                "id": "f",
+                "shape": "triangle",
+                "stripes": 2
+              }
+            ],
+            "rule": {
+              "stripes": 2
+            },
+            "hint": "Смотри только на полоски. На пустой марке их ноль."
+          },
+          {
+            "stamps": [
+              {
+                "id": "a",
+                "shape": "circle",
+                "stripes": 0
+              },
+              {
+                "id": "b",
+                "shape": "star",
+                "stripes": 2
+              },
+              {
+                "id": "c",
+                "shape": "circle",
+                "stripes": 1
+              },
+              {
+                "id": "d",
+                "shape": "triangle",
+                "stripes": 1
+              },
+              {
+                "id": "e",
+                "shape": "square",
+                "stripes": 2
+              },
+              {
+                "id": "f",
+                "shape": "circle",
+                "stripes": 2
+              },
+              {
+                "id": "g",
+                "shape": "star",
+                "stripes": 0
+              },
+              {
+                "id": "h",
+                "shape": "circle",
+                "stripes": 2
+              }
+            ],
+            "rule": {
+              "shape": "circle",
+              "stripes": 2
+            },
+            "hint": "Найди нужную форму, затем проверь полоски на каждой марке."
+          }
+        ]
+      }
+    },
+    {
+      "id": "stamp-shape-06",
+      "genre": "find-stamps",
+      "difficulty": 1,
+      "instruction": "Пачка на тележке",
+      "hint": "Сверь каждую марку с правилом над полем.",
+      "config": {
+        "levels": [
+          {
+            "stamps": [
+              {
+                "id": "a",
+                "shape": "triangle",
+                "stripes": 0
+              },
+              {
+                "id": "b",
+                "shape": "triangle",
+                "stripes": 1
+              },
+              {
+                "id": "c",
+                "shape": "star",
+                "stripes": 2
+              },
+              {
+                "id": "d",
+                "shape": "triangle",
+                "stripes": 2
+              }
+            ],
+            "rule": {
+              "shape": "triangle"
+            },
+            "hint": "Смотри на край марки. Полоски здесь не важны."
+          },
+          {
+            "stamps": [
+              {
+                "id": "a",
+                "shape": "square",
+                "stripes": 0
+              },
+              {
+                "id": "b",
+                "shape": "circle",
+                "stripes": 0
+              },
+              {
+                "id": "c",
+                "shape": "star",
+                "stripes": 1
+              },
+              {
+                "id": "d",
+                "shape": "triangle",
+                "stripes": 0
+              },
+              {
+                "id": "e",
+                "shape": "star",
+                "stripes": 2
+              },
+              {
+                "id": "f",
+                "shape": "square",
+                "stripes": 1
+              }
+            ],
+            "rule": {
+              "stripes": 0
+            },
+            "hint": "Смотри только на полоски. На пустой марке их ноль."
+          },
+          {
+            "stamps": [
+              {
+                "id": "a",
+                "shape": "star",
+                "stripes": 1
+              },
+              {
+                "id": "b",
+                "shape": "star",
+                "stripes": 0
+              },
+              {
+                "id": "c",
+                "shape": "star",
+                "stripes": 1
+              },
+              {
+                "id": "d",
+                "shape": "circle",
+                "stripes": 1
+              },
+              {
+                "id": "e",
+                "shape": "star",
+                "stripes": 1
+              },
+              {
+                "id": "f",
+                "shape": "star",
+                "stripes": 2
+              },
+              {
+                "id": "g",
+                "shape": "triangle",
+                "stripes": 1
+              },
+              {
+                "id": "h",
+                "shape": "square",
+                "stripes": 0
+              }
+            ],
+            "rule": {
+              "shape": "star",
+              "stripes": 1
+            },
+            "hint": "Найди нужную форму, затем проверь полоски на каждой марке."
+          }
+        ]
+      }
+    },
+    {
+      "id": "stamp-shape-07",
+      "genre": "find-stamps",
+      "difficulty": 1,
+      "instruction": "Марки для лодки",
+      "hint": "Сверь каждую марку с правилом над полем.",
+      "config": {
+        "levels": [
+          {
+            "stamps": [
+              {
+                "id": "a",
+                "shape": "circle",
+                "stripes": 2
+              },
+              {
+                "id": "b",
+                "shape": "star",
+                "stripes": 0
+              },
+              {
+                "id": "c",
+                "shape": "star",
+                "stripes": 1
+              },
+              {
+                "id": "d",
+                "shape": "triangle",
+                "stripes": 0
+              }
+            ],
+            "rule": {
+              "shape": "star"
+            },
+            "hint": "Смотри на край марки. Полоски здесь не важны."
+          },
+          {
+            "stamps": [
+              {
+                "id": "a",
+                "shape": "circle",
+                "stripes": 0
+              },
+              {
+                "id": "b",
+                "shape": "square",
+                "stripes": 1
+              },
+              {
+                "id": "c",
+                "shape": "triangle",
+                "stripes": 2
+              },
+              {
+                "id": "d",
+                "shape": "star",
+                "stripes": 1
+              },
+              {
+                "id": "e",
+                "shape": "star",
+                "stripes": 0
+              },
+              {
+                "id": "f",
+                "shape": "triangle",
+                "stripes": 1
+              }
+            ],
+            "rule": {
+              "stripes": 1
+            },
+            "hint": "Смотри только на полоски. На пустой марке их ноль."
+          },
+          {
+            "stamps": [
+              {
+                "id": "a",
+                "shape": "triangle",
+                "stripes": 0
+              },
+              {
+                "id": "b",
+                "shape": "square",
+                "stripes": 1
+              },
+              {
+                "id": "c",
+                "shape": "circle",
+                "stripes": 1
+              },
+              {
+                "id": "d",
+                "shape": "triangle",
+                "stripes": 1
+              },
+              {
+                "id": "e",
+                "shape": "triangle",
+                "stripes": 2
+              },
+              {
+                "id": "f",
+                "shape": "star",
+                "stripes": 0
+              },
+              {
+                "id": "g",
+                "shape": "triangle",
+                "stripes": 1
+              },
+              {
+                "id": "h",
+                "shape": "circle",
+                "stripes": 2
+              }
+            ],
+            "rule": {
+              "shape": "triangle",
+              "stripes": 1
+            },
+            "hint": "Найди нужную форму, затем проверь полоски на каждой марке."
+          }
+        ]
+      }
+    },
+    {
+      "id": "stamp-shape-08",
+      "genre": "find-stamps",
+      "difficulty": 1,
+      "instruction": "Последняя доставка",
+      "hint": "Сверь каждую марку с правилом над полем.",
+      "config": {
+        "levels": [
+          {
+            "stamps": [
+              {
+                "id": "a",
+                "shape": "square",
+                "stripes": 0
+              },
+              {
+                "id": "b",
+                "shape": "star",
+                "stripes": 1
+              },
+              {
+                "id": "c",
+                "shape": "circle",
+                "stripes": 1
+              },
+              {
+                "id": "d",
+                "shape": "square",
+                "stripes": 2
+              }
+            ],
+            "rule": {
+              "shape": "square"
+            },
+            "hint": "Смотри на край марки. Полоски здесь не важны."
+          },
+          {
+            "stamps": [
+              {
+                "id": "a",
+                "shape": "square",
+                "stripes": 2
+              },
+              {
+                "id": "b",
+                "shape": "circle",
+                "stripes": 1
+              },
+              {
+                "id": "c",
+                "shape": "star",
+                "stripes": 0
+              },
+              {
+                "id": "d",
+                "shape": "circle",
+                "stripes": 2
+              },
+              {
+                "id": "e",
+                "shape": "triangle",
+                "stripes": 0
+              },
+              {
+                "id": "f",
+                "shape": "star",
+                "stripes": 2
+              }
+            ],
+            "rule": {
+              "stripes": 2
+            },
+            "hint": "Смотри только на полоски. На пустой марке их ноль."
+          },
+          {
+            "stamps": [
+              {
+                "id": "a",
+                "shape": "square",
+                "stripes": 2
+              },
+              {
+                "id": "b",
+                "shape": "circle",
+                "stripes": 0
+              },
+              {
+                "id": "c",
+                "shape": "square",
+                "stripes": 0
+              },
+              {
+                "id": "d",
+                "shape": "star",
+                "stripes": 1
+              },
+              {
+                "id": "e",
+                "shape": "square",
+                "stripes": 1
+              },
+              {
+                "id": "f",
+                "shape": "triangle",
+                "stripes": 2
+              },
+              {
+                "id": "g",
+                "shape": "square",
+                "stripes": 0
+              },
+              {
+                "id": "h",
+                "shape": "star",
+                "stripes": 0
+              }
+            ],
+            "rule": {
+              "shape": "square",
+              "stripes": 0
+            },
+            "hint": "Найди нужную форму, затем проверь полоски на каждой марке."
+          }
+        ]
+      }
+    }
+  ]
+}
