@@ -64,3 +64,7 @@ progress { flex:1; min-width:10px; height:15px; accent-color:var(--teal); }.frac
   .session-top { gap:.45rem; }.quiet { min-width:0; padding-inline:0.35rem; }
 }
 @media (prefers-reduced-motion:reduce) { *,*::before,*::after { animation:none!important; transition:none!important; scroll-behavior:auto!important; } }
+.course-audio { width:max-content; max-width:100%; margin:.25rem 0 1rem; color:var(--deep); }
+.course-audio summary { cursor:pointer; padding:.55rem .8rem; font-weight:750; border:1px solid var(--line); border-radius:.8rem; background:var(--cream); min-width:64px; }
+.course-audio div { display:flex; flex-wrap:wrap; align-items:center; gap:.3rem; padding:.4rem 0; }
+.course-audio p { padding:.5rem; max-width:36ch; color:var(--muted); }

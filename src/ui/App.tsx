@@ -1,8 +1,10 @@
+import { createSchoolAudio } from '../audio'
 import { useEffect, useRef, useState } from 'react'
 import { createRun, runReducer, TASKS_PER_LESSON } from '../engine/run'
 import { Board,getCard,postalLesson } from '../tasks/truth-check/scene'
 import { blankProgress,readProgress,recordFinish,writeProgress } from '../storage/browser'
 import { curriculum,getLesson } from '../content/curriculum'
+import { rotateSignSchema,rotateSignTask,type Rotation } from '../tasks/rotate-sign'
 import { routePathSchema,routePathTask,type RouteDirection } from '../tasks/route-path'
 import { findChangeSchema,findChangeTask } from '../tasks/find-change'
 import { lightSequenceSchema,lightSequenceTask,type LightId } from '../tasks/light-sequence'
@@ -31,6 +33,9 @@ function loadInitial() {
 }
 
 export function App() {
+  const [audio] = useState(()=>createSchoolAudio())
+  const [hasVoice,setHasVoice] = useState(()=>audio.hasLocalVoice())
+  const [spokenFeedback,setSpokenFeedback] = useState('')
   const [saved] = useState(loadInitial)
   const [progress,setProgress] = useState<Progress>(saved.kind==='ready' ? saved.progress : blankProgress())
   const [storageNotice, setStorageNotice] = useState(saved.kind==='invalid'||saved.kind==='unsupported')
@@ -49,10 +54,13 @@ export function App() {
   const lights=current?.genre==='light-sequence'?lightSequenceSchema.parse(current.config):null
   const windows=current?.genre==='find-change'?findChangeSchema.parse(current.config):null
   const route=current?.genre==='route-path'?routePathSchema.parse(current.config):null
-  const alternate=stamps||parcel||lights||windows||route
+  const sign=current?.genre==='rotate-sign'?rotateSignSchema.parse(current.config):null
+  const alternate=stamps||parcel||lights||windows||route||sign
   const context:TaskContext={mode:run.mode,difficulty:run.difficulty,attempt:run.attempt,signal:new AbortController().signal}
 
-  useEffect(()=>{ heading.current?.focus() },[run.phase,run.taskIndex])
+  useEffect(()=>{heading.current?.focus();audio.stop()},[audio,run.phase,run.taskIndex])
+  useEffect(()=>audio.onVoicesChanged(()=>setHasVoice(audio.hasLocalVoice())),[audio])
+  useEffect(()=>{audio.setEffectsEnabled(progress.settings.sound)},[audio,progress.settings.sound])
 
   function save(next: Progress) {
     progressLive.current=next
@@ -75,10 +83,21 @@ export function App() {
     setHint(false); setAnswer(null); apply({type:'start'})
   }
   function nextCard() {
+    setSpokenFeedback('')
     if(apply({type:'next',taskIndex:run.taskIndex})){ setHint(false); setAnswer(null) }
   }
+  function submitAnswer(result:'correct'|'retry') {
+    const changed=apply({type:'answer',taskIndex:run.taskIndex,result})
+    if(changed)void audio.playCue(result==='correct'?'success':'retry')
+    return changed
+  }
   function pick(value: boolean) {
-    if(apply({type:'answer',taskIndex:run.taskIndex,result:value===card.answer?'correct':'retry'})) setAnswer(value)
+    if(submitAnswer(value===card.answer?'correct':'retry'))setAnswer(value)
+  }
+  function speakPrompt() {
+    const words=alternate?current.instruction+'. '+current.hint:card.statement
+    const result=audio.speak(words,result=>setSpokenFeedback(result==='error'?'Озвучить не получилось. Текст остаётся на экране.':''))
+    setSpokenFeedback(result==='started'?'':'Локальный русский голос недоступен. Текст остаётся на экране.')
   }
   function backToMap() {
     leaveDialog.current?.close(); setHint(false); setAnswer(null); apply({type:'leave'})
@@ -86,23 +105,27 @@ export function App() {
   function checkStamps(ids:readonly string[]) {
     if(!stamps)return
     const checked=findStampsTask.validate(stamps,ids,context)
-    apply({type:'answer',taskIndex:run.taskIndex,result:checked.kind})
+    submitAnswer(checked.kind)
   }
   function checkTray(id:string) {
     if(!parcel)return
-    apply({type:'answer',taskIndex:run.taskIndex,result:sortMailTask.validate(parcel,id,context).kind})
+    submitAnswer(sortMailTask.validate(parcel,id,context).kind)
   }
   function checkLights(ids:readonly LightId[]) {
     if(!lights)return
-    apply({type:'answer',taskIndex:run.taskIndex,result:lightSequenceTask.validate(lights,ids,context).kind})
+    submitAnswer(lightSequenceTask.validate(lights,ids,context).kind)
   }
   function checkWindows(ids:readonly string[]) {
     if(!windows)return
-    apply({type:'answer',taskIndex:run.taskIndex,result:findChangeTask.validate(windows,ids,context).kind})
+    submitAnswer(findChangeTask.validate(windows,ids,context).kind)
   }
   function checkRoute(steps:readonly RouteDirection[]) {
     if(!route)return
-    apply({type:'answer',taskIndex:run.taskIndex,result:routePathTask.validate(route,steps,context).kind})
+    submitAnswer(routePathTask.validate(route,steps,context).kind)
+  }
+  function checkSign(angle:Rotation) {
+    if(!sign)return
+    submitAnswer(rotateSignTask.validate(sign,angle,context).kind)
   }
   const best = progress.completed[postalLesson.id]??0
   const second=curriculum[1]
@@ -111,11 +134,23 @@ export function App() {
   const fourth=curriculum[3],memoryBest=progress.completed[fourth.id]??0
   const fifth=curriculum[4],windowsBest=progress.completed[fifth.id]??0
   const sixth=curriculum[5],routeBest=progress.completed[sixth.id]??0
+  const seventh=curriculum[6],turnBest=progress.completed[seventh.id]??0
   return <div className="course">
     <header className="course-header">
       <span className="wordmark"><span aria-hidden="true">✦</span> Почта островов ветра</span>
       <span className="series" aria-label={'Дней занятий подряд: '+progress.streak.days}>✧ {progress.streak.days} <span>дн.</span></span>
     </header>
+    <details className="course-audio"><summary>Звук</summary><div>
+      <button type="button" className="quiet" aria-pressed={progress.settings.sound} onClick={()=>{
+        const current=progressLive.current
+        save({...current,settings:{...current.settings,sound:!current.settings.sound}})
+      }}>{progress.settings.sound?'Звуковые сигналы включены':'Звуковые сигналы выключены'}</button>
+      {hasVoice?<button type="button" className="quiet" aria-pressed={progress.settings.narration} onClick={()=>{
+        const current=progressLive.current
+        save({...current,settings:{...current.settings,narration:!current.settings.narration}})
+        if(current.settings.narration)audio.stop()
+      }}>{progress.settings.narration?'Озвучка включена':'Озвучка выключена'}</button>:<p>Локального русского голоса нет. Все инструкции видны на экране.</p>}
+    </div></details>
     {storageNotice && <p className="storage-note" role="status">Не удалось сохранить прогресс на этом устройстве. Занятие можно пройти, прежние данные не изменятся.</p>}
     <main>
       {run.phase==='intro' && <div className="map">
@@ -176,6 +211,14 @@ export function App() {
           </div>
           {best>0 && <div className="level-select"><button className="primary" type="button" onClick={()=>start(progress.settings.mode,sixth.id)}>Играть: Клетка за клеткой</button></div>}
         </section>
+        <section className="island-card" aria-labelledby="turn-title">
+          <span className="island-number" aria-hidden="true">07</span>
+          <div className="island-info"><div className="eyebrow dark">ТРОПЫ МЕЛЬНИЦ · УРОК 2</div>
+            <h2 id="turn-title">{seventh.title}</h2><p>{routeBest?'Поверни свою табличку так, чтобы она совпала с образцом.':'Откроется после урока «Клетка за клеткой».'}</p>
+            {turnBest>0 && <p className="best">Лучший результат за «Поверни табличку»: {turnBest} из 3 звёзд</p>}
+          </div>
+          {routeBest>0 && <div className="level-select"><button className="primary" type="button" onClick={()=>start(progress.settings.mode,seventh.id)}>Играть: Поверни табличку</button></div>}
+        </section>
         <p className="map-caption">♥ Без аккаунта. Результаты остаются на этом устройстве.</p>
       </div>}
       {run.phase==='playing' && <section className="session" aria-labelledby="card-title">
@@ -187,9 +230,9 @@ export function App() {
         <div className="task-card">
           <p className="eyebrow dark">{run.taskIndex===0?'РАЗМИНКА':'ПОЧТОВАЯ КАРТОЧКА'}</p>
           <p className="instruction">{alternate?current.instruction:task.instruction}</p>
-          <h1 id="card-title" ref={heading} tabIndex={-1}>{stamps?'Найди подходящие марки':parcel?'Найди лоток для посылки':lights?'Повтори порядок огней':windows?'Проверь, какие окна изменились':route?'Проложи маршрут':card.statement}</h1>
+          <h1 id="card-title" ref={heading} tabIndex={-1}>{stamps?'Найди подходящие марки':parcel?'Найди лоток для посылки':lights?'Повтори порядок огней':windows?'Проверь, какие окна изменились':route?'Проложи маршрут':sign?'Поверни табличку как на образце':card.statement}</h1>
           {alternate?<div key={current.id} className="stamp-panel" inert={run.feedback==='correct'}>
-             {stamps?findStampsTask.render(stamps,context,checkStamps):parcel?sortMailTask.render(parcel,context,checkTray):lights?lightSequenceTask.render(lights,context,checkLights):windows?findChangeTask.render(windows,context,checkWindows):route?routePathTask.render(route,context,checkRoute):null}
+             {stamps?findStampsTask.render(stamps,context,checkStamps):parcel?sortMailTask.render(parcel,context,checkTray):lights?lightSequenceTask.render(lights,context,checkLights):windows?findChangeTask.render(windows,context,checkWindows):route?routePathTask.render(route,context,checkRoute):sign?rotateSignTask.render(sign,context,checkSign):null}
           </div>:<>
           {card.rule && <p className="rule">{card.rule}</p>}
           <Board items={card.board} arrows={task.id==='path'||task.id==='order'}/>
@@ -199,11 +242,13 @@ export function App() {
               onClick={()=>pick(value)}><span aria-hidden="true">{value?'✓':'≠'}</span>{value?'Правда':'Ложь'}</button>)}
           </div></>}
           <div className="feedback" aria-live="polite">
-            {run.feedback==='correct' ? <p><strong>Верно!</strong> {stamps?'Ты отметил все подходящие марки.':parcel?'Этот лоток подходит для посылки.':lights?'Огни загорелись в нужном порядке.':windows?'Найдены все изменившиеся окна.':route?'Почтальон добрался до ящика.':card.why}</p> :
-              run.feedback==='retry' || hint ? <p><strong>{run.feedback==='retry'?'Попробуй ещё раз.':'Подсказка.'}</strong> {stamps?findStampsTask.hint(stamps,context):parcel?sortMailTask.hint(parcel,context):lights?lightSequenceTask.hint(lights,context):windows?findChangeTask.hint(windows,context):route?routePathTask.hint(route,context):card.hint}</p> :
+            {run.feedback==='correct' ? <p><strong>Верно!</strong> {stamps?'Ты отметил все подходящие марки.':parcel?'Этот лоток подходит для посылки.':lights?'Огни загорелись в нужном порядке.':windows?'Найдены все изменившиеся окна.':route?'Почтальон добрался до ящика.':sign?'Клетки совпали с образцом.':card.why}</p> :
+              run.feedback==='retry' || hint ? <p><strong>{run.feedback==='retry'?'Попробуй ещё раз.':'Подсказка.'}</strong> {stamps?findStampsTask.hint(stamps,context):parcel?sortMailTask.hint(parcel,context):lights?lightSequenceTask.hint(lights,context):windows?findChangeTask.hint(windows,context):route?routePathTask.hint(route,context):sign?rotateSignTask.hint(sign,context):card.hint}</p> :
               <p>{run.taskIndex===0?'На разминке можно сразу открыть подсказку.':'Выбирай без спешки.'}</p>}
           </div>
           <div className="task-controls">
+            {hasVoice&&progress.settings.narration&&<button className="quiet" type="button" onClick={speakPrompt}>Послушать инструкцию</button>}
+            {spokenFeedback&&<p role="status">{spokenFeedback}</p>}
             {run.feedback==='correct'
               ? <button className="primary" type="button" onClick={nextCard}>{run.taskIndex===TASKS_PER_LESSON-1?'К результату':'Дальше →'}</button>
               : <button className="secondary" type="button" onClick={()=>{apply({type:'hint',taskIndex:run.taskIndex});setHint(true)}}>✦ Подсказка</button>}
