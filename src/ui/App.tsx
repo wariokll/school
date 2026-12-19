@@ -3,7 +3,7 @@ import { useEffect, useRef, useState } from 'react'
 import { createRun, runReducer, TASKS_PER_LESSON } from '../engine/run'
 import { Board,getCard,postalLesson } from '../tasks/truth-check/scene'
 import { blankProgress,readProgress,recordFinish,writeProgress } from '../storage/browser'
-import { curriculum,getLesson } from '../content/curriculum'
+import { curriculum,getLesson,lessonMap } from '../content/curriculum'
 import { rotateSignSchema,rotateSignTask,type Rotation } from '../tasks/rotate-sign'
 import { routePathSchema,routePathTask,type RouteDirection } from '../tasks/route-path'
 import { findChangeSchema,findChangeTask } from '../tasks/find-change'
@@ -13,6 +13,8 @@ import { findStampsSchema,findStampsTask } from '../tasks/find-stamps'
 import type { AgeMode,TaskContext } from '../engine/contracts'
 import type { Progress } from '../storage/progress-schema'
 
+const topicBadges: Record<string,string> = {'Причал меток':'badge-harbor','Двор фонарей':'badge-lights','Тропы мельниц':'badge-trails'}
+const badgeNames: Record<string,string> = {'first-delivery':'Первая доставка','badge-harbor':'Хранитель меток','badge-lights':'Хранитель огней','badge-trails':'Хранитель троп'}
 function Jay() {
   return <svg className="jay" viewBox="0 0 300 240" aria-hidden="true">
     <path d="M37 180c36-7 80-7 127 4s82 2 113-13M64 206c27-3 46-3 74 1m79-3 28-5" fill="none" stroke="#fdedab" strokeWidth="5" strokeLinecap="round" opacity=".8"/>
@@ -73,8 +75,15 @@ export function App() {
     const next = runReducer(prev,action)
     if(next===prev) return false
     runLive.current=next; setRun(next)
-    if(prev.phase!=='complete' && next.phase==='complete' && next.stars!==null)
-      save(recordFinish(progressLive.current,next.lessonId,next.stars))
+    if(prev.phase!=='complete' && next.phase==='complete' && next.stars!==null){
+      const completed=recordFinish(progressLive.current,next.lessonId,next.stars)
+      const topic=lessonMap[next.lessonId]?.topic
+      const group=Object.keys(lessonMap).filter(id=>lessonMap[id].topic===topic)
+      const badge=topic?topicBadges[topic]:undefined
+      if(badge&&group.length===5&&group.every(id=>Boolean(completed.completed[id]))&&!completed.artifacts.includes(badge))
+        completed.artifacts.push(badge)
+      save(completed)
+    }
     return true
   }
   function start(mode: AgeMode,id=postalLesson.id) {
@@ -128,13 +137,14 @@ export function App() {
     submitAnswer(rotateSignTask.validate(sign,angle,context).kind)
   }
   const best = progress.completed[postalLesson.id]??0
-  const second=curriculum[1]
-  const stampBest=progress.completed[second.id]??0
-  const third=curriculum[2],sortBest=progress.completed[third.id]??0
-  const fourth=curriculum[3],memoryBest=progress.completed[fourth.id]??0
-  const fifth=curriculum[4],windowsBest=progress.completed[fifth.id]??0
-  const sixth=curriculum[5],routeBest=progress.completed[sixth.id]??0
-  const seventh=curriculum[6],turnBest=progress.completed[seventh.id]??0
+  const currentCompletions=progress.completed
+  const listing=curriculum.slice(1).map((entry,index)=>{
+    const info=lessonMap[entry.id]??{topic:'Почта островов ветра',teaser:entry.intro,requires:'postal-check'}
+    const topicNumber=curriculum.slice(1,index+2).filter(other=>lessonMap[other.id]?.topic===info.topic).length
+    const prerequisite=getLesson(info.requires??'postal-check')
+    const unlocked=Boolean(currentCompletions[info.requires??'postal-check'])
+    return {entry,info,topicNumber,prerequisite,unlocked,best:currentCompletions[entry.id]??0}
+  })
   return <div className="course">
     <header className="course-header">
       <span className="wordmark"><span aria-hidden="true">✦</span> Почта островов ветра</span>
@@ -171,54 +181,19 @@ export function App() {
             <button type="button" className="secondary" onClick={()=>start('senior')}>Играть<span>8–10 лет</span></button>
           </div>
         </section>
-        <section className="island-card" aria-labelledby="stamp-title">
-          <span className="island-number" aria-hidden="true">02</span>
-          <div className="island-info"><div className="eyebrow dark">ПРИЧАЛ МЕТОК · УРОК 1</div>
-            <h2 id="stamp-title">{second.title}</h2><p>{best?'Проверь форму и рисунок почтовых марок.':'Откроется после вводного занятия.'}</p>
-            {stampBest>0 && <p className="best">Лучший результат за «Форму марки»: {stampBest} из 3 звёзд</p>}
+        {listing.map(({entry,info,topicNumber,prerequisite,unlocked,best},i)=><section className="island-card" aria-labelledby={entry.id+'-title'} key={entry.id}>
+          <span className="island-number" aria-hidden="true">{String(i+2).padStart(2,'0')}</span>
+          <div className="island-info"><div className="eyebrow dark">{info.topic.toUpperCase()} · УРОК {topicNumber}</div>
+            <h2 id={entry.id+'-title'}>{entry.title}</h2>
+            <p>{unlocked?info.teaser:entry.id==='stamp-shape'?'Откроется после вводного занятия.':'Откроется после урока «'+prerequisite.title+'».'}</p>
+            {best>0 && <p className="best">Лучший результат за «{entry.title}»: {best} из 3 звёзд</p>}
           </div>
-          {best>0 && <div className="level-select"><button className="primary" type="button" onClick={()=>start(progress.settings.mode,second.id)}>Играть: Форма марки</button></div>}
-        </section>
-        <section className="island-card" aria-labelledby="sort-title">
-          <span className="island-number" aria-hidden="true">03</span>
-          <div className="island-info"><div className="eyebrow dark">ПРИЧАЛ МЕТОК · УРОК 2</div>
-            <h2 id="sort-title">{third.title}</h2><p>{stampBest?'Найди нужный лоток для посылки.':'Откроется после урока «Форма марки».'}</p>
-            {sortBest>0 && <p className="best">Лучший результат за «Сверяем адреса»: {sortBest} из 3 звёзд</p>}
-          </div>
-          {stampBest>0 && <div className="level-select"><button className="primary" type="button" onClick={()=>start(progress.settings.mode,third.id)}>Играть: Сверяем адреса</button></div>}
-        </section>
-        <section className="island-card" aria-labelledby="light-title">
-          <span className="island-number" aria-hidden="true">04</span>
-          <div className="island-info"><div className="eyebrow dark">ДВОР ФОНАРЕЙ · УРОК 1</div>
-            <h2 id="light-title">{fourth.title}</h2><p>{best?'Проверь, как ты запоминаешь порядок маячков.':'Откроется после вводного занятия.'}</p>
-            {memoryBest>0 && <p className="best">Лучший результат за «Два маячка»: {memoryBest} из 3 звёзд</p>}
-          </div>
-          {best>0 && <div className="level-select"><button className="primary" type="button" onClick={()=>start(progress.settings.mode,fourth.id)}>Играть: Два маячка</button></div>}
-        </section>
-        <section className="island-card" aria-labelledby="window-title">
-          <span className="island-number" aria-hidden="true">05</span>
-          <div className="island-info"><div className="eyebrow dark">ДВОР ФОНАРЕЙ · УРОК 2</div>
-            <h2 id="window-title">{fifth.title}</h2><p>{memoryBest?'Посмотри, что поменялось в окнах.':'Откроется после урока «Два маячка».'}</p>
-            {windowsBest>0 && <p className="best">Лучший результат за «Кто погас»: {windowsBest} из 3 звёзд</p>}
-          </div>
-          {memoryBest>0 && <div className="level-select"><button className="primary" type="button" onClick={()=>start(progress.settings.mode,fifth.id)}>Играть: Кто погас</button></div>}
-        </section>
-        <section className="island-card" aria-labelledby="route-title">
-          <span className="island-number" aria-hidden="true">06</span>
-          <div className="island-info"><div className="eyebrow dark">ТРОПЫ МЕЛЬНИЦ · УРОК 1</div>
-            <h2 id="route-title">{sixth.title}</h2><p>{best?'Проведи почтальона от причала к ящику.':'Откроется после вводного занятия.'}</p>
-            {routeBest>0 && <p className="best">Лучший результат за «Клетка за клеткой»: {routeBest} из 3 звёзд</p>}
-          </div>
-          {best>0 && <div className="level-select"><button className="primary" type="button" onClick={()=>start(progress.settings.mode,sixth.id)}>Играть: Клетка за клеткой</button></div>}
-        </section>
-        <section className="island-card" aria-labelledby="turn-title">
-          <span className="island-number" aria-hidden="true">07</span>
-          <div className="island-info"><div className="eyebrow dark">ТРОПЫ МЕЛЬНИЦ · УРОК 2</div>
-            <h2 id="turn-title">{seventh.title}</h2><p>{routeBest?'Поверни свою табличку так, чтобы она совпала с образцом.':'Откроется после урока «Клетка за клеткой».'}</p>
-            {turnBest>0 && <p className="best">Лучший результат за «Поверни табличку»: {turnBest} из 3 звёзд</p>}
-          </div>
-          {routeBest>0 && <div className="level-select"><button className="primary" type="button" onClick={()=>start(progress.settings.mode,seventh.id)}>Играть: Поверни табличку</button></div>}
-        </section>
+          {unlocked && <div className="level-select"><button className="primary" type="button" onClick={()=>start(progress.settings.mode,entry.id)}>Играть: {entry.title}</button></div>}
+        </section>)}
+        {progress.artifacts.length>0&&<section aria-label="Коллекция" className="island-card collection">
+          <span className="island-number" aria-hidden="true">✦</span><div className="island-info"><h2>Коллекция</h2>
+          <p>{progress.artifacts.map(x=>badgeNames[x]).filter(Boolean).join(' · ')}</p></div>
+        </section>}
         <p className="map-caption">♥ Без аккаунта. Результаты остаются на этом устройстве.</p>
       </div>}
       {run.phase==='playing' && <section className="session" aria-labelledby="card-title">

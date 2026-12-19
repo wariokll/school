@@ -1,0 +1,98 @@
+[
+  {
+    "id": "postal-check",
+    "topic": "",
+    "teaser": "",
+    "requires": null
+  },
+  {
+    "id": "stamp-shape",
+    "topic": "Причал меток",
+    "teaser": "Проверь форму и рисунок почтовых марок.",
+    "requires": "postal-check"
+  },
+  {
+    "id": "sort-address",
+    "topic": "Причал меток",
+    "teaser": "Найди нужный лоток для посылки.",
+    "requires": "stamp-shape"
+  },
+  {
+    "id": "pack-by-rule",
+    "topic": "Причал меток",
+    "teaser": "Подбери лотки для свёртков.",
+    "requires": "sort-address"
+  },
+  {
+    "id": "double-mark",
+    "topic": "Причал меток",
+    "teaser": "Проверь все подходящие марки.",
+    "requires": "pack-by-rule"
+  },
+  {
+    "id": "parcel-for-ferry",
+    "topic": "Причал меток",
+    "teaser": "Отправь паром с почтой.",
+    "requires": "double-mark"
+  },
+  {
+    "id": "two-beacons",
+    "topic": "Двор фонарей",
+    "teaser": "Запомни порядок маячков.",
+    "requires": "postal-check"
+  },
+  {
+    "id": "familiar-windows",
+    "topic": "Двор фонарей",
+    "teaser": "Узнай знакомые окна.",
+    "requires": "two-beacons"
+  },
+  {
+    "id": "who-went-dark",
+    "topic": "Двор фонарей",
+    "teaser": "Посмотри, что поменялось в окнах.",
+    "requires": "two-beacons"
+  },
+  {
+    "id": "signals-in-order",
+    "topic": "Двор фонарей",
+    "teaser": "Повтори сигналы по порядку.",
+    "requires": "who-went-dark"
+  },
+  {
+    "id": "night-delivery",
+    "topic": "Двор фонарей",
+    "teaser": "Доставь почту вечером, сверяясь с огнями.",
+    "requires": "signals-in-order"
+  },
+  {
+    "id": "route-cell",
+    "topic": "Тропы мельниц",
+    "teaser": "Проведи почтальона от причала к ящику.",
+    "requires": "postal-check"
+  },
+  {
+    "id": "turn-sign",
+    "topic": "Тропы мельниц",
+    "teaser": "Сверь клетки таблички с образцом.",
+    "requires": "route-cell"
+  },
+  {
+    "id": "two-turns",
+    "topic": "Тропы мельниц",
+    "teaser": "Передай знак правильной стороной.",
+    "requires": "turn-sign"
+  },
+  {
+    "id": "around-flowerbed",
+    "topic": "Тропы мельниц",
+    "teaser": "Найди проход вокруг клумбы.",
+    "requires": "two-turns"
+  },
+  {
+    "id": "map-delivery",
+    "topic": "Тропы мельниц",
+    "teaser": "Сочетай маршрут и таблички.",
+    "requires": "around-flowerbed"
+  }
+]

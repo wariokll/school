@@ -1,0 +1,1017 @@
+{
+  "schemaVersion": 1,
+  "id": "double-mark",
+  "title": "Двойная примета",
+  "intro": "Отмечай все марки, которые подходят по табличке.",
+  "estimatedMinutes": 6,
+  "tasks": [
+    {
+      "id": "double-mark-01",
+      "genre": "find-stamps",
+      "difficulty": 1,
+      "instruction": "Мята показывает, как сверить метку",
+      "hint": "Сверь каждую марку с правилом.",
+      "config": {
+        "levels": [
+          {
+            "rule": {
+              "shape": "star"
+            },
+            "stamps": [
+              {
+                "id": "a",
+                "shape": "circle",
+                "stripes": 2
+              },
+              {
+                "id": "b",
+                "shape": "star",
+                "stripes": 2
+              },
+              {
+                "id": "c",
+                "shape": "star",
+                "stripes": 0
+              },
+              {
+                "id": "d",
+                "shape": "square",
+                "stripes": 1
+              }
+            ],
+            "hint": "Смотри на край марки, а не на полоски."
+          },
+          {
+            "rule": {
+              "stripes": 0
+            },
+            "stamps": [
+              {
+                "id": "a",
+                "shape": "triangle",
+                "stripes": 0
+              },
+              {
+                "id": "b",
+                "shape": "square",
+                "stripes": 1
+              },
+              {
+                "id": "c",
+                "shape": "circle",
+                "stripes": 0
+              },
+              {
+                "id": "d",
+                "shape": "star",
+                "stripes": 2
+              },
+              {
+                "id": "e",
+                "shape": "square",
+                "stripes": 0
+              },
+              {
+                "id": "f",
+                "shape": "circle",
+                "stripes": 1
+              }
+            ],
+            "hint": "Сосчитай полоски."
+          },
+          {
+            "rule": {
+              "shape": "star",
+              "stripes": 0
+            },
+            "stamps": [
+              {
+                "id": "a",
+                "shape": "star",
+                "stripes": 1
+              },
+              {
+                "id": "b",
+                "shape": "square",
+                "stripes": 0
+              },
+              {
+                "id": "c",
+                "shape": "circle",
+                "stripes": 2
+              },
+              {
+                "id": "d",
+                "shape": "star",
+                "stripes": 0
+              },
+              {
+                "id": "e",
+                "shape": "triangle",
+                "stripes": 0
+              },
+              {
+                "id": "f",
+                "shape": "star",
+                "stripes": 2
+              },
+              {
+                "id": "g",
+                "shape": "star",
+                "stripes": 0
+              },
+              {
+                "id": "h",
+                "shape": "square",
+                "stripes": 2
+              }
+            ],
+            "hint": "Проверь и форму, и число полосок."
+          }
+        ]
+      }
+    },
+    {
+      "id": "double-mark-02",
+      "genre": "find-stamps",
+      "difficulty": 1,
+      "instruction": "Подбери марки для корзины",
+      "hint": "Сверь каждую марку с правилом.",
+      "config": {
+        "levels": [
+          {
+            "rule": {
+              "shape": "circle"
+            },
+            "stamps": [
+              {
+                "id": "a",
+                "shape": "circle",
+                "stripes": 1
+              },
+              {
+                "id": "b",
+                "shape": "triangle",
+                "stripes": 2
+              },
+              {
+                "id": "c",
+                "shape": "square",
+                "stripes": 2
+              },
+              {
+                "id": "d",
+                "shape": "circle",
+                "stripes": 0
+              }
+            ],
+            "hint": "Смотри на край марки, а не на полоски."
+          },
+          {
+            "rule": {
+              "stripes": 2
+            },
+            "stamps": [
+              {
+                "id": "a",
+                "shape": "circle",
+                "stripes": 2
+              },
+              {
+                "id": "b",
+                "shape": "star",
+                "stripes": 0
+              },
+              {
+                "id": "c",
+                "shape": "triangle",
+                "stripes": 2
+              },
+              {
+                "id": "d",
+                "shape": "circle",
+                "stripes": 1
+              },
+              {
+                "id": "e",
+                "shape": "star",
+                "stripes": 1
+              },
+              {
+                "id": "f",
+                "shape": "square",
+                "stripes": 2
+              }
+            ],
+            "hint": "Сосчитай полоски."
+          },
+          {
+            "rule": {
+              "shape": "circle",
+              "stripes": 2
+            },
+            "stamps": [
+              {
+                "id": "a",
+                "shape": "circle",
+                "stripes": 2
+              },
+              {
+                "id": "b",
+                "shape": "square",
+                "stripes": 2
+              },
+              {
+                "id": "c",
+                "shape": "circle",
+                "stripes": 0
+              },
+              {
+                "id": "d",
+                "shape": "triangle",
+                "stripes": 1
+              },
+              {
+                "id": "e",
+                "shape": "star",
+                "stripes": 2
+              },
+              {
+                "id": "f",
+                "shape": "circle",
+                "stripes": 2
+              },
+              {
+                "id": "g",
+                "shape": "square",
+                "stripes": 0
+              },
+              {
+                "id": "h",
+                "shape": "circle",
+                "stripes": 1
+              }
+            ],
+            "hint": "Проверь и форму, и число полосок."
+          }
+        ]
+      }
+    },
+    {
+      "id": "double-mark-03",
+      "genre": "find-stamps",
+      "difficulty": 1,
+      "instruction": "Найди все повторяющиеся метки",
+      "hint": "Сверь каждую марку с правилом.",
+      "config": {
+        "levels": [
+          {
+            "rule": {
+              "shape": "triangle"
+            },
+            "stamps": [
+              {
+                "id": "a",
+                "shape": "star",
+                "stripes": 0
+              },
+              {
+                "id": "b",
+                "shape": "triangle",
+                "stripes": 1
+              },
+              {
+                "id": "c",
+                "shape": "square",
+                "stripes": 0
+              },
+              {
+                "id": "d",
+                "shape": "star",
+                "stripes": 2
+              }
+            ],
+            "hint": "Смотри на край марки, а не на полоски."
+          },
+          {
+            "rule": {
+              "stripes": 1
+            },
+            "stamps": [
+              {
+                "id": "a",
+                "shape": "star",
+                "stripes": 1
+              },
+              {
+                "id": "b",
+                "shape": "triangle",
+                "stripes": 0
+              },
+              {
+                "id": "c",
+                "shape": "circle",
+                "stripes": 1
+              },
+              {
+                "id": "d",
+                "shape": "star",
+                "stripes": 2
+              },
+              {
+                "id": "e",
+                "shape": "square",
+                "stripes": 0
+              },
+              {
+                "id": "f",
+                "shape": "triangle",
+                "stripes": 1
+              }
+            ],
+            "hint": "Сосчитай полоски."
+          },
+          {
+            "rule": {
+              "shape": "triangle",
+              "stripes": 1
+            },
+            "stamps": [
+              {
+                "id": "a",
+                "shape": "circle",
+                "stripes": 1
+              },
+              {
+                "id": "b",
+                "shape": "triangle",
+                "stripes": 1
+              },
+              {
+                "id": "c",
+                "shape": "triangle",
+                "stripes": 2
+              },
+              {
+                "id": "d",
+                "shape": "triangle",
+                "stripes": 1
+              },
+              {
+                "id": "e",
+                "shape": "star",
+                "stripes": 1
+              },
+              {
+                "id": "f",
+                "shape": "square",
+                "stripes": 2
+              },
+              {
+                "id": "g",
+                "shape": "triangle",
+                "stripes": 1
+              },
+              {
+                "id": "h",
+                "shape": "circle",
+                "stripes": 2
+              }
+            ],
+            "hint": "Проверь и форму, и число полосок."
+          }
+        ]
+      }
+    },
+    {
+      "id": "double-mark-04",
+      "genre": "find-stamps",
+      "difficulty": 1,
+      "instruction": "Проверь знаки разной формы",
+      "hint": "Сверь каждую марку с правилом.",
+      "config": {
+        "levels": [
+          {
+            "rule": {
+              "shape": "square"
+            },
+            "stamps": [
+              {
+                "id": "a",
+                "shape": "square",
+                "stripes": 0
+              },
+              {
+                "id": "b",
+                "shape": "triangle",
+                "stripes": 2
+              },
+              {
+                "id": "c",
+                "shape": "square",
+                "stripes": 2
+              },
+              {
+                "id": "d",
+                "shape": "square",
+                "stripes": 1
+              }
+            ],
+            "hint": "Смотри на край марки, а не на полоски."
+          },
+          {
+            "rule": {
+              "stripes": 0
+            },
+            "stamps": [
+              {
+                "id": "a",
+                "shape": "square",
+                "stripes": 0
+              },
+              {
+                "id": "b",
+                "shape": "triangle",
+                "stripes": 0
+              },
+              {
+                "id": "c",
+                "shape": "star",
+                "stripes": 2
+              },
+              {
+                "id": "d",
+                "shape": "circle",
+                "stripes": 1
+              },
+              {
+                "id": "e",
+                "shape": "star",
+                "stripes": 0
+              },
+              {
+                "id": "f",
+                "shape": "square",
+                "stripes": 2
+              }
+            ],
+            "hint": "Сосчитай полоски."
+          },
+          {
+            "rule": {
+              "shape": "square",
+              "stripes": 0
+            },
+            "stamps": [
+              {
+                "id": "a",
+                "shape": "square",
+                "stripes": 2
+              },
+              {
+                "id": "b",
+                "shape": "circle",
+                "stripes": 0
+              },
+              {
+                "id": "c",
+                "shape": "star",
+                "stripes": 1
+              },
+              {
+                "id": "d",
+                "shape": "square",
+                "stripes": 0
+              },
+              {
+                "id": "e",
+                "shape": "square",
+                "stripes": 1
+              },
+              {
+                "id": "f",
+                "shape": "triangle",
+                "stripes": 0
+              },
+              {
+                "id": "g",
+                "shape": "circle",
+                "stripes": 2
+              },
+              {
+                "id": "h",
+                "shape": "square",
+                "stripes": 0
+              }
+            ],
+            "hint": "Проверь и форму, и число полосок."
+          }
+        ]
+      }
+    },
+    {
+      "id": "double-mark-05",
+      "genre": "find-stamps",
+      "difficulty": 1,
+      "instruction": "Найди единственную подходящую марку",
+      "hint": "Сверь каждую марку с правилом.",
+      "config": {
+        "levels": [
+          {
+            "rule": {
+              "shape": "star"
+            },
+            "stamps": [
+              {
+                "id": "a",
+                "shape": "triangle",
+                "stripes": 0
+              },
+              {
+                "id": "b",
+                "shape": "circle",
+                "stripes": 1
+              },
+              {
+                "id": "c",
+                "shape": "star",
+                "stripes": 0
+              },
+              {
+                "id": "d",
+                "shape": "star",
+                "stripes": 1
+              }
+            ],
+            "hint": "Смотри на край марки, а не на полоски."
+          },
+          {
+            "rule": {
+              "stripes": 2
+            },
+            "stamps": [
+              {
+                "id": "a",
+                "shape": "square",
+                "stripes": 2
+              },
+              {
+                "id": "b",
+                "shape": "circle",
+                "stripes": 0
+              },
+              {
+                "id": "c",
+                "shape": "triangle",
+                "stripes": 1
+              },
+              {
+                "id": "d",
+                "shape": "star",
+                "stripes": 2
+              },
+              {
+                "id": "e",
+                "shape": "triangle",
+                "stripes": 2
+              },
+              {
+                "id": "f",
+                "shape": "star",
+                "stripes": 0
+              }
+            ],
+            "hint": "Сосчитай полоски."
+          },
+          {
+            "rule": {
+              "shape": "star",
+              "stripes": 2
+            },
+            "stamps": [
+              {
+                "id": "a",
+                "shape": "circle",
+                "stripes": 0
+              },
+              {
+                "id": "b",
+                "shape": "star",
+                "stripes": 1
+              },
+              {
+                "id": "c",
+                "shape": "square",
+                "stripes": 2
+              },
+              {
+                "id": "d",
+                "shape": "triangle",
+                "stripes": 0
+              },
+              {
+                "id": "e",
+                "shape": "star",
+                "stripes": 2
+              },
+              {
+                "id": "f",
+                "shape": "circle",
+                "stripes": 2
+              },
+              {
+                "id": "g",
+                "shape": "star",
+                "stripes": 0
+              },
+              {
+                "id": "h",
+                "shape": "square",
+                "stripes": 1
+              }
+            ],
+            "hint": "Проверь и форму, и число полосок."
+          }
+        ]
+      }
+    },
+    {
+      "id": "double-mark-06",
+      "genre": "find-stamps",
+      "difficulty": 1,
+      "instruction": "Не пропусти одинаковые марки",
+      "hint": "Сверь каждую марку с правилом.",
+      "config": {
+        "levels": [
+          {
+            "rule": {
+              "shape": "circle"
+            },
+            "stamps": [
+              {
+                "id": "a",
+                "shape": "star",
+                "stripes": 1
+              },
+              {
+                "id": "b",
+                "shape": "circle",
+                "stripes": 1
+              },
+              {
+                "id": "c",
+                "shape": "square",
+                "stripes": 2
+              },
+              {
+                "id": "d",
+                "shape": "triangle",
+                "stripes": 2
+              }
+            ],
+            "hint": "Смотри на край марки, а не на полоски."
+          },
+          {
+            "rule": {
+              "stripes": 1
+            },
+            "stamps": [
+              {
+                "id": "a",
+                "shape": "triangle",
+                "stripes": 0
+              },
+              {
+                "id": "b",
+                "shape": "square",
+                "stripes": 1
+              },
+              {
+                "id": "c",
+                "shape": "triangle",
+                "stripes": 1
+              },
+              {
+                "id": "d",
+                "shape": "star",
+                "stripes": 0
+              },
+              {
+                "id": "e",
+                "shape": "circle",
+                "stripes": 1
+              },
+              {
+                "id": "f",
+                "shape": "square",
+                "stripes": 2
+              }
+            ],
+            "hint": "Сосчитай полоски."
+          },
+          {
+            "rule": {
+              "shape": "circle",
+              "stripes": 1
+            },
+            "stamps": [
+              {
+                "id": "a",
+                "shape": "circle",
+                "stripes": 1
+              },
+              {
+                "id": "b",
+                "shape": "circle",
+                "stripes": 1
+              },
+              {
+                "id": "c",
+                "shape": "square",
+                "stripes": 1
+              },
+              {
+                "id": "d",
+                "shape": "star",
+                "stripes": 0
+              },
+              {
+                "id": "e",
+                "shape": "circle",
+                "stripes": 2
+              },
+              {
+                "id": "f",
+                "shape": "triangle",
+                "stripes": 2
+              },
+              {
+                "id": "g",
+                "shape": "circle",
+                "stripes": 1
+              },
+              {
+                "id": "h",
+                "shape": "square",
+                "stripes": 0
+              }
+            ],
+            "hint": "Проверь и форму, и число полосок."
+          }
+        ]
+      }
+    },
+    {
+      "id": "double-mark-07",
+      "genre": "find-stamps",
+      "difficulty": 1,
+      "instruction": "Сверь марки на новой стойке",
+      "hint": "Сверь каждую марку с правилом.",
+      "config": {
+        "levels": [
+          {
+            "rule": {
+              "shape": "triangle"
+            },
+            "stamps": [
+              {
+                "id": "a",
+                "shape": "triangle",
+                "stripes": 2
+              },
+              {
+                "id": "b",
+                "shape": "square",
+                "stripes": 0
+              },
+              {
+                "id": "c",
+                "shape": "circle",
+                "stripes": 1
+              },
+              {
+                "id": "d",
+                "shape": "triangle",
+                "stripes": 0
+              }
+            ],
+            "hint": "Смотри на край марки, а не на полоски."
+          },
+          {
+            "rule": {
+              "stripes": 0
+            },
+            "stamps": [
+              {
+                "id": "a",
+                "shape": "circle",
+                "stripes": 0
+              },
+              {
+                "id": "b",
+                "shape": "square",
+                "stripes": 2
+              },
+              {
+                "id": "c",
+                "shape": "star",
+                "stripes": 0
+              },
+              {
+                "id": "d",
+                "shape": "square",
+                "stripes": 1
+              },
+              {
+                "id": "e",
+                "shape": "triangle",
+                "stripes": 0
+              },
+              {
+                "id": "f",
+                "shape": "triangle",
+                "stripes": 1
+              }
+            ],
+            "hint": "Сосчитай полоски."
+          },
+          {
+            "rule": {
+              "shape": "triangle",
+              "stripes": 0
+            },
+            "stamps": [
+              {
+                "id": "a",
+                "shape": "star",
+                "stripes": 0
+              },
+              {
+                "id": "b",
+                "shape": "square",
+                "stripes": 2
+              },
+              {
+                "id": "c",
+                "shape": "triangle",
+                "stripes": 0
+              },
+              {
+                "id": "d",
+                "shape": "circle",
+                "stripes": 0
+              },
+              {
+                "id": "e",
+                "shape": "triangle",
+                "stripes": 2
+              },
+              {
+                "id": "f",
+                "shape": "triangle",
+                "stripes": 0
+              },
+              {
+                "id": "g",
+                "shape": "square",
+                "stripes": 1
+              },
+              {
+                "id": "h",
+                "shape": "triangle",
+                "stripes": 1
+              }
+            ],
+            "hint": "Проверь и форму, и число полосок."
+          }
+        ]
+      }
+    },
+    {
+      "id": "double-mark-08",
+      "genre": "find-stamps",
+      "difficulty": 1,
+      "instruction": "Закончи подбор для почты",
+      "hint": "Сверь каждую марку с правилом.",
+      "config": {
+        "levels": [
+          {
+            "rule": {
+              "shape": "square"
+            },
+            "stamps": [
+              {
+                "id": "a",
+                "shape": "square",
+                "stripes": 1
+              },
+              {
+                "id": "b",
+                "shape": "star",
+                "stripes": 2
+              },
+              {
+                "id": "c",
+                "shape": "square",
+                "stripes": 2
+              },
+              {
+                "id": "d",
+                "shape": "triangle",
+                "stripes": 0
+              }
+            ],
+            "hint": "Смотри на край марки, а не на полоски."
+          },
+          {
+            "rule": {
+              "stripes": 1
+            },
+            "stamps": [
+              {
+                "id": "a",
+                "shape": "square",
+                "stripes": 0
+              },
+              {
+                "id": "b",
+                "shape": "star",
+                "stripes": 1
+              },
+              {
+                "id": "c",
+                "shape": "circle",
+                "stripes": 2
+              },
+              {
+                "id": "d",
+                "shape": "triangle",
+                "stripes": 1
+              },
+              {
+                "id": "e",
+                "shape": "square",
+                "stripes": 1
+              },
+              {
+                "id": "f",
+                "shape": "star",
+                "stripes": 2
+              }
+            ],
+            "hint": "Сосчитай полоски."
+          },
+          {
+            "rule": {
+              "shape": "square",
+              "stripes": 1
+            },
+            "stamps": [
+              {
+                "id": "a",
+                "shape": "star",
+                "stripes": 1
+              },
+              {
+                "id": "b",
+                "shape": "square",
+                "stripes": 0
+              },
+              {
+                "id": "c",
+                "shape": "square",
+                "stripes": 1
+              },
+              {
+                "id": "d",
+                "shape": "triangle",
+                "stripes": 1
+              },
+              {
+                "id": "e",
+                "shape": "square",
+                "stripes": 1
+              },
+              {
+                "id": "f",
+                "shape": "circle",
+                "stripes": 2
+              },
+              {
+                "id": "g",
+                "shape": "square",
+                "stripes": 2
+              },
+              {
+                "id": "h",
+                "shape": "circle",
+                "stripes": 0
+              }
+            ],
+            "hint": "Проверь и форму, и число полосок."
+          }
+        ]
+      }
+    }
+  ]
+}
