@@ -8,3 +8,4 @@
 - Марки «Форма марки»: собственные контурные SVG в компоненте `src/tasks/find-stamps/board.tsx`.
 - Почтовое отправление и лотки «Сверяем адреса»: оригинальные SVG в компоненте `src/tasks/sort-mail/board.tsx`.
 - Четыре фигурных маячка: оригинальные геометрические SVG в компоненте `src/tasks/light-sequence/board.tsx`.
+- Четыре состояния окна: оригинальные SVG в компоненте `src/tasks/find-change/board.tsx`.

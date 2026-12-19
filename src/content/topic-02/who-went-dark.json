@@ -1,0 +1,777 @@
+{
+  "schemaVersion": 1,
+  "id": "who-went-dark",
+  "title": "Кто погас",
+  "intro": "Что поменялось во дворе? Сверь каждое окно до и после.",
+  "estimatedMinutes": 5,
+  "tasks": [
+    {
+      "id": "who-went-dark-01",
+      "genre": "find-change",
+      "difficulty": 1,
+      "instruction": "Первое окно",
+      "hint": "Можно снова посмотреть первый набор окон.",
+      "config": {
+        "levels": [
+          {
+            "windows": [
+              {
+                "id": "window-a",
+                "before": "candle",
+                "after": "dark"
+              },
+              {
+                "id": "window-b",
+                "before": "lantern",
+                "after": "lantern"
+              },
+              {
+                "id": "window-c",
+                "before": "dark",
+                "after": "dark"
+              }
+            ],
+            "hint": "Найди то же окно на обоих показах. Что в нём было, а что теперь?"
+          },
+          {
+            "windows": [
+              {
+                "id": "window-a",
+                "before": "candle",
+                "after": "candle"
+              },
+              {
+                "id": "window-b",
+                "before": "lantern",
+                "after": "lantern"
+              },
+              {
+                "id": "window-c",
+                "before": "star",
+                "after": "star"
+              },
+              {
+                "id": "window-d",
+                "before": "dark",
+                "after": "dark"
+              },
+              {
+                "id": "window-e",
+                "before": "lantern",
+                "after": "dark"
+              }
+            ],
+            "hint": "Сверяй окна по очереди. Одинаковые на обоих показах не отмечай."
+          },
+          {
+            "windows": [
+              {
+                "id": "window-a",
+                "before": "candle",
+                "after": "dark"
+              },
+              {
+                "id": "window-b",
+                "before": "lantern",
+                "after": "lantern"
+              },
+              {
+                "id": "window-c",
+                "before": "star",
+                "after": "star"
+              },
+              {
+                "id": "window-d",
+                "before": "dark",
+                "after": "dark"
+              },
+              {
+                "id": "window-e",
+                "before": "lantern",
+                "after": "star"
+              },
+              {
+                "id": "window-f",
+                "before": "candle",
+                "after": "candle"
+              }
+            ],
+            "hint": "Нашёл одну перемену? Оставь отметку и проверь остальные окна."
+          }
+        ]
+      }
+    },
+    {
+      "id": "who-went-dark-02",
+      "genre": "find-change",
+      "difficulty": 1,
+      "instruction": "Середина двора",
+      "hint": "Можно снова посмотреть первый набор окон.",
+      "config": {
+        "levels": [
+          {
+            "windows": [
+              {
+                "id": "window-a",
+                "before": "lantern",
+                "after": "lantern"
+              },
+              {
+                "id": "window-b",
+                "before": "dark",
+                "after": "candle"
+              },
+              {
+                "id": "window-c",
+                "before": "star",
+                "after": "star"
+              }
+            ],
+            "hint": "Найди то же окно на обоих показах. Что в нём было, а что теперь?"
+          },
+          {
+            "windows": [
+              {
+                "id": "window-a",
+                "before": "dark",
+                "after": "dark"
+              },
+              {
+                "id": "window-b",
+                "before": "star",
+                "after": "star"
+              },
+              {
+                "id": "window-c",
+                "before": "candle",
+                "after": "lantern"
+              },
+              {
+                "id": "window-d",
+                "before": "lantern",
+                "after": "lantern"
+              },
+              {
+                "id": "window-e",
+                "before": "candle",
+                "after": "candle"
+              }
+            ],
+            "hint": "Сверяй окна по очереди. Одинаковые на обоих показах не отмечай."
+          },
+          {
+            "windows": [
+              {
+                "id": "window-a",
+                "before": "lantern",
+                "after": "lantern"
+              },
+              {
+                "id": "window-b",
+                "before": "dark",
+                "after": "candle"
+              },
+              {
+                "id": "window-c",
+                "before": "star",
+                "after": "star"
+              },
+              {
+                "id": "window-d",
+                "before": "candle",
+                "after": "dark"
+              },
+              {
+                "id": "window-e",
+                "before": "lantern",
+                "after": "lantern"
+              },
+              {
+                "id": "window-f",
+                "before": "star",
+                "after": "star"
+              }
+            ],
+            "hint": "Нашёл одну перемену? Оставь отметку и проверь остальные окна."
+          }
+        ]
+      }
+    },
+    {
+      "id": "who-went-dark-03",
+      "genre": "find-change",
+      "difficulty": 1,
+      "instruction": "Другой знак",
+      "hint": "Можно снова посмотреть первый набор окон.",
+      "config": {
+        "levels": [
+          {
+            "windows": [
+              {
+                "id": "window-a",
+                "before": "dark",
+                "after": "dark"
+              },
+              {
+                "id": "window-b",
+                "before": "lantern",
+                "after": "lantern"
+              },
+              {
+                "id": "window-c",
+                "before": "candle",
+                "after": "star"
+              }
+            ],
+            "hint": "Найди то же окно на обоих показах. Что в нём было, а что теперь?"
+          },
+          {
+            "windows": [
+              {
+                "id": "window-a",
+                "before": "star",
+                "after": "candle"
+              },
+              {
+                "id": "window-b",
+                "before": "dark",
+                "after": "dark"
+              },
+              {
+                "id": "window-c",
+                "before": "lantern",
+                "after": "lantern"
+              },
+              {
+                "id": "window-d",
+                "before": "star",
+                "after": "star"
+              },
+              {
+                "id": "window-e",
+                "before": "candle",
+                "after": "candle"
+              }
+            ],
+            "hint": "Сверяй окна по очереди. Одинаковые на обоих показах не отмечай."
+          },
+          {
+            "windows": [
+              {
+                "id": "window-a",
+                "before": "dark",
+                "after": "lantern"
+              },
+              {
+                "id": "window-b",
+                "before": "lantern",
+                "after": "lantern"
+              },
+              {
+                "id": "window-c",
+                "before": "candle",
+                "after": "candle"
+              },
+              {
+                "id": "window-d",
+                "before": "star",
+                "after": "star"
+              },
+              {
+                "id": "window-e",
+                "before": "dark",
+                "after": "star"
+              },
+              {
+                "id": "window-f",
+                "before": "candle",
+                "after": "candle"
+              }
+            ],
+            "hint": "Нашёл одну перемену? Оставь отметку и проверь остальные окна."
+          }
+        ]
+      }
+    },
+    {
+      "id": "who-went-dark-04",
+      "genre": "find-change",
+      "difficulty": 1,
+      "instruction": "Похожие окна",
+      "hint": "Можно снова посмотреть первый набор окон.",
+      "config": {
+        "levels": [
+          {
+            "windows": [
+              {
+                "id": "window-a",
+                "before": "star",
+                "after": "star"
+              },
+              {
+                "id": "window-b",
+                "before": "candle",
+                "after": "lantern"
+              },
+              {
+                "id": "window-c",
+                "before": "dark",
+                "after": "dark"
+              }
+            ],
+            "hint": "Найди то же окно на обоих показах. Что в нём было, а что теперь?"
+          },
+          {
+            "windows": [
+              {
+                "id": "window-a",
+                "before": "candle",
+                "after": "candle"
+              },
+              {
+                "id": "window-b",
+                "before": "star",
+                "after": "star"
+              },
+              {
+                "id": "window-c",
+                "before": "dark",
+                "after": "dark"
+              },
+              {
+                "id": "window-d",
+                "before": "lantern",
+                "after": "star"
+              },
+              {
+                "id": "window-e",
+                "before": "star",
+                "after": "star"
+              }
+            ],
+            "hint": "Сверяй окна по очереди. Одинаковые на обоих показах не отмечай."
+          },
+          {
+            "windows": [
+              {
+                "id": "window-a",
+                "before": "star",
+                "after": "star"
+              },
+              {
+                "id": "window-b",
+                "before": "candle",
+                "after": "lantern"
+              },
+              {
+                "id": "window-c",
+                "before": "dark",
+                "after": "dark"
+              },
+              {
+                "id": "window-d",
+                "before": "lantern",
+                "after": "star"
+              },
+              {
+                "id": "window-e",
+                "before": "star",
+                "after": "star"
+              },
+              {
+                "id": "window-f",
+                "before": "dark",
+                "after": "dark"
+              }
+            ],
+            "hint": "Нашёл одну перемену? Оставь отметку и проверь остальные окна."
+          }
+        ]
+      }
+    },
+    {
+      "id": "who-went-dark-05",
+      "genre": "find-change",
+      "difficulty": 1,
+      "instruction": "Не спеши выбирать соседей",
+      "hint": "Можно снова посмотреть первый набор окон.",
+      "config": {
+        "levels": [
+          {
+            "windows": [
+              {
+                "id": "window-a",
+                "before": "dark",
+                "after": "lantern"
+              },
+              {
+                "id": "window-b",
+                "before": "star",
+                "after": "star"
+              },
+              {
+                "id": "window-c",
+                "before": "lantern",
+                "after": "lantern"
+              }
+            ],
+            "hint": "Найди то же окно на обоих показах. Что в нём было, а что теперь?"
+          },
+          {
+            "windows": [
+              {
+                "id": "window-a",
+                "before": "lantern",
+                "after": "lantern"
+              },
+              {
+                "id": "window-b",
+                "before": "candle",
+                "after": "dark"
+              },
+              {
+                "id": "window-c",
+                "before": "dark",
+                "after": "dark"
+              },
+              {
+                "id": "window-d",
+                "before": "candle",
+                "after": "candle"
+              },
+              {
+                "id": "window-e",
+                "before": "star",
+                "after": "star"
+              }
+            ],
+            "hint": "Сверяй окна по очереди. Одинаковые на обоих показах не отмечай."
+          },
+          {
+            "windows": [
+              {
+                "id": "window-a",
+                "before": "dark",
+                "after": "dark"
+              },
+              {
+                "id": "window-b",
+                "before": "star",
+                "after": "star"
+              },
+              {
+                "id": "window-c",
+                "before": "lantern",
+                "after": "candle"
+              },
+              {
+                "id": "window-d",
+                "before": "candle",
+                "after": "candle"
+              },
+              {
+                "id": "window-e",
+                "before": "dark",
+                "after": "lantern"
+              },
+              {
+                "id": "window-f",
+                "before": "star",
+                "after": "star"
+              }
+            ],
+            "hint": "Нашёл одну перемену? Оставь отметку и проверь остальные окна."
+          }
+        ]
+      }
+    },
+    {
+      "id": "who-went-dark-06",
+      "genre": "find-change",
+      "difficulty": 1,
+      "instruction": "Дальний край",
+      "hint": "Можно снова посмотреть первый набор окон.",
+      "config": {
+        "levels": [
+          {
+            "windows": [
+              {
+                "id": "window-a",
+                "before": "candle",
+                "after": "candle"
+              },
+              {
+                "id": "window-b",
+                "before": "star",
+                "after": "star"
+              },
+              {
+                "id": "window-c",
+                "before": "lantern",
+                "after": "dark"
+              }
+            ],
+            "hint": "Найди то же окно на обоих показах. Что в нём было, а что теперь?"
+          },
+          {
+            "windows": [
+              {
+                "id": "window-a",
+                "before": "dark",
+                "after": "dark"
+              },
+              {
+                "id": "window-b",
+                "before": "lantern",
+                "after": "lantern"
+              },
+              {
+                "id": "window-c",
+                "before": "candle",
+                "after": "candle"
+              },
+              {
+                "id": "window-d",
+                "before": "star",
+                "after": "star"
+              },
+              {
+                "id": "window-e",
+                "before": "dark",
+                "after": "candle"
+              }
+            ],
+            "hint": "Сверяй окна по очереди. Одинаковые на обоих показах не отмечай."
+          },
+          {
+            "windows": [
+              {
+                "id": "window-a",
+                "before": "candle",
+                "after": "candle"
+              },
+              {
+                "id": "window-b",
+                "before": "star",
+                "after": "star"
+              },
+              {
+                "id": "window-c",
+                "before": "lantern",
+                "after": "dark"
+              },
+              {
+                "id": "window-d",
+                "before": "dark",
+                "after": "dark"
+              },
+              {
+                "id": "window-e",
+                "before": "lantern",
+                "after": "lantern"
+              },
+              {
+                "id": "window-f",
+                "before": "candle",
+                "after": "lantern"
+              }
+            ],
+            "hint": "Нашёл одну перемену? Оставь отметку и проверь остальные окна."
+          }
+        ]
+      }
+    },
+    {
+      "id": "who-went-dark-07",
+      "genre": "find-change",
+      "difficulty": 1,
+      "instruction": "Окна на пристани",
+      "hint": "Можно снова посмотреть первый набор окон.",
+      "config": {
+        "levels": [
+          {
+            "windows": [
+              {
+                "id": "window-a",
+                "before": "lantern",
+                "after": "lantern"
+              },
+              {
+                "id": "window-b",
+                "before": "candle",
+                "after": "star"
+              },
+              {
+                "id": "window-c",
+                "before": "dark",
+                "after": "dark"
+              }
+            ],
+            "hint": "Найди то же окно на обоих показах. Что в нём было, а что теперь?"
+          },
+          {
+            "windows": [
+              {
+                "id": "window-a",
+                "before": "star",
+                "after": "star"
+              },
+              {
+                "id": "window-b",
+                "before": "dark",
+                "after": "candle"
+              },
+              {
+                "id": "window-c",
+                "before": "lantern",
+                "after": "lantern"
+              },
+              {
+                "id": "window-d",
+                "before": "candle",
+                "after": "candle"
+              },
+              {
+                "id": "window-e",
+                "before": "lantern",
+                "after": "lantern"
+              }
+            ],
+            "hint": "Сверяй окна по очереди. Одинаковые на обоих показах не отмечай."
+          },
+          {
+            "windows": [
+              {
+                "id": "window-a",
+                "before": "lantern",
+                "after": "star"
+              },
+              {
+                "id": "window-b",
+                "before": "candle",
+                "after": "candle"
+              },
+              {
+                "id": "window-c",
+                "before": "dark",
+                "after": "dark"
+              },
+              {
+                "id": "window-d",
+                "before": "star",
+                "after": "star"
+              },
+              {
+                "id": "window-e",
+                "before": "candle",
+                "after": "dark"
+              },
+              {
+                "id": "window-f",
+                "before": "lantern",
+                "after": "lantern"
+              }
+            ],
+            "hint": "Нашёл одну перемену? Оставь отметку и проверь остальные окна."
+          }
+        ]
+      }
+    },
+    {
+      "id": "who-went-dark-08",
+      "genre": "find-change",
+      "difficulty": 1,
+      "instruction": "Проверка перед доставкой",
+      "hint": "Можно снова посмотреть первый набор окон.",
+      "config": {
+        "levels": [
+          {
+            "windows": [
+              {
+                "id": "window-a",
+                "before": "star",
+                "after": "candle"
+              },
+              {
+                "id": "window-b",
+                "before": "lantern",
+                "after": "lantern"
+              },
+              {
+                "id": "window-c",
+                "before": "candle",
+                "after": "candle"
+              }
+            ],
+            "hint": "Найди то же окно на обоих показах. Что в нём было, а что теперь?"
+          },
+          {
+            "windows": [
+              {
+                "id": "window-a",
+                "before": "lantern",
+                "after": "lantern"
+              },
+              {
+                "id": "window-b",
+                "before": "star",
+                "after": "star"
+              },
+              {
+                "id": "window-c",
+                "before": "dark",
+                "after": "dark"
+              },
+              {
+                "id": "window-d",
+                "before": "lantern",
+                "after": "dark"
+              },
+              {
+                "id": "window-e",
+                "before": "candle",
+                "after": "candle"
+              }
+            ],
+            "hint": "Сверяй окна по очереди. Одинаковые на обоих показах не отмечай."
+          },
+          {
+            "windows": [
+              {
+                "id": "window-a",
+                "before": "star",
+                "after": "star"
+              },
+              {
+                "id": "window-b",
+                "before": "lantern",
+                "after": "dark"
+              },
+              {
+                "id": "window-c",
+                "before": "candle",
+                "after": "candle"
+              },
+              {
+                "id": "window-d",
+                "before": "dark",
+                "after": "dark"
+              },
+              {
+                "id": "window-e",
+                "before": "lantern",
+                "after": "lantern"
+              },
+              {
+                "id": "window-f",
+                "before": "star",
+                "after": "candle"
+              }
+            ],
+            "hint": "Нашёл одну перемену? Оставь отметку и проверь остальные окна."
+          }
+        ]
+      }
+    }
+  ]
+}

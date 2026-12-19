@@ -1,0 +1,71 @@
+.window-change__instruction { font-weight: 700; }
+.window-change__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 7rem), 1fr));
+  gap: .5rem;
+  padding: 0;
+  margin-block: .5rem 1rem;
+  list-style: none;
+}
+.window-change__sample, .window-change__option, .window-change__action {
+  border: 2px solid #264a59;
+  border-radius: .65rem;
+  padding: .5rem;
+  background: #fff;
+  color: #173a47;
+  font: inherit;
+}
+.window-change__sample, .window-change__option {
+  display: grid;
+  place-items: center;
+  align-content: center;
+  width: 100%;
+  height: 100%;
+  box-sizing: border-box;
+  text-align: center;
+}
+.window-change__option, .window-change__action {
+  min-block-size: 64px;
+  min-inline-size: 64px;
+}
+.window-change__option { position: relative; }
+.window-change__option[aria-pressed="true"] {
+  box-shadow: inset 0 0 0 2px #264a59;
+  background: #e2f5ef;
+}
+.window-change__check {
+  position: absolute;
+  inset-block-start: .25rem;
+  inset-inline-end: .4rem;
+  font-weight: 700;
+}
+.window-change__icon {
+  width: 2.75rem;
+  height: 2.75rem;
+  stroke: #1b2532;
+  stroke-width: 2.25;
+  stroke-linejoin: round;
+  fill: #f7c97b;
+}
+.window-change__frame { fill: #fff9e8; }
+.window-change__icon--dark .window-change__frame { fill: #29374e; }
+.window-change__cross { stroke: #fff; }
+.window-change__icon--lantern { fill: #e3b1fa; }
+.window-change__icon--star { fill: #71beed; }
+.window-change__controls { display: flex; flex-wrap: wrap; gap: .5rem; }
+.window-change button:focus-visible {
+  outline: 4px solid #764ac2;
+  outline-offset: 3px;
+  box-shadow: 0 0 0 3px #fff;
+}
+.window-change button:disabled {
+  border-color: #667780;
+  background: #e9edf0;
+  color: #495c65;
+}
+@media (prefers-reduced-motion: reduce) {
+  .window-change * {
+    animation: none;
+    transition: none;
+  }
+}

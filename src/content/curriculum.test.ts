@@ -3,10 +3,11 @@ import { curriculum } from './curriculum'
 import { findStampsSchema,matchingStampIds } from '../tasks/find-stamps'
 import { matchingTrayId,sortMailSchema } from '../tasks/sort-mail'
 import { lightSequenceSchema } from '../tasks/light-sequence'
+import { changedWindowIds,findChangeSchema } from '../tasks/find-change'
 import type { Difficulty } from '../engine/contracts'
 test('find-stamps lesson has one immutable slot per card and three validated levels',()=>{
   const keys=['ac bd ac bd b abd bc ad','bce bde acf ace af abd bdf adf','bg cg af df fh ace dg cg']
-  expect(curriculum.map(x=>x.tasks.length)).toEqual([8,8,8,8])
+  expect(curriculum.map(x=>x.tasks.length)).toEqual([8,8,8,8,8])
   const config=curriculum[1].tasks.map(t=>findStampsSchema.parse(t.config))
   for(const d of [1,2,3] as const satisfies readonly Difficulty[])
     expect(config.map(c=>[...matchingStampIds(c,d)].sort().join('')).join(' ')).toBe(keys[d-1])
@@ -25,4 +26,11 @@ test('beacon levels preserve exact order and repeated signals',()=>{
   const config=curriculum[3].tasks.map(t=>lightSequenceSchema.parse(t.config))
   for(const d of [1,2,3] as const satisfies readonly Difficulty[])
     expect(config.map(c=>c.levels[d-1].sequence.map(x=>alphabet[x]).join('')).join(' ')).toBe(keys[d-1])
+})
+
+test('all 24 window scenes keep their independently read change keys',()=>{
+  const keys=['a b c b a c b a','e c a d b e b d','ae bd ae bd ce cf ae bf']
+  const config=curriculum[4].tasks.map(t=>findChangeSchema.parse(t.config))
+  for(const d of [1,2,3] as const satisfies readonly Difficulty[])
+    expect(config.map(c=>[...changedWindowIds(c,d)].sort().map(x=>x.slice(-1)).join('')).join(' ')).toBe(keys[d-1])
 })
