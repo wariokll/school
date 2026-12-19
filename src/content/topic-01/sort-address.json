@@ -1,0 +1,793 @@
+{
+  "schemaVersion": 1,
+  "id": "sort-address",
+  "title": "Сверяем адреса",
+  "intro": "Посмотри на марку и найди единственный подходящий лоток.",
+  "estimatedMinutes": 6,
+  "tasks": [
+    {
+      "id": "sort-address-01",
+      "genre": "sort-mail",
+      "difficulty": 1,
+      "instruction": "Открытка с чайкой",
+      "hint": "Сверь марку с табличкой лотка.",
+      "config": {
+        "levels": [
+          {
+            "parcel": {
+              "shape": "circle",
+              "stripes": 0
+            },
+            "trays": [
+              {
+                "id": "a",
+                "rule": {
+                  "shape": "circle"
+                }
+              },
+              {
+                "id": "b",
+                "rule": {
+                  "shape": "triangle"
+                }
+              },
+              {
+                "id": "c",
+                "rule": {
+                  "shape": "square"
+                }
+              }
+            ],
+            "hint": "Сверь только тот признак, который указан на лотке."
+          },
+          {
+            "parcel": {
+              "shape": "circle",
+              "stripes": 1
+            },
+            "trays": [
+              {
+                "id": "a",
+                "rule": {
+                  "shape": "circle",
+                  "stripes": 0
+                }
+              },
+              {
+                "id": "b",
+                "rule": {
+                  "shape": "star",
+                  "stripes": 1
+                }
+              },
+              {
+                "id": "c",
+                "rule": {
+                  "shape": "circle",
+                  "stripes": 1
+                }
+              }
+            ],
+            "hint": "Совпали форма и полоски? Нужны оба признака."
+          },
+          {
+            "parcel": {
+              "shape": "circle",
+              "stripes": 0
+            },
+            "trays": [
+              {
+                "id": "a",
+                "rule": {
+                  "notShape": "circle",
+                  "stripes": 0
+                }
+              },
+              {
+                "id": "b",
+                "rule": {
+                  "shape": "circle",
+                  "notStripes": 1
+                }
+              },
+              {
+                "id": "c",
+                "rule": {
+                  "shape": "star",
+                  "notStripes": 2
+                }
+              }
+            ],
+            "hint": "Посмотри, к чему относится слово «кроме»: к форме или к полоскам."
+          }
+        ]
+      }
+    },
+    {
+      "id": "sort-address-02",
+      "genre": "sort-mail",
+      "difficulty": 1,
+      "instruction": "Пакет с семенами",
+      "hint": "Сверь марку с табличкой лотка.",
+      "config": {
+        "levels": [
+          {
+            "parcel": {
+              "shape": "triangle",
+              "stripes": 2
+            },
+            "trays": [
+              {
+                "id": "a",
+                "rule": {
+                  "shape": "star"
+                }
+              },
+              {
+                "id": "b",
+                "rule": {
+                  "shape": "triangle"
+                }
+              },
+              {
+                "id": "c",
+                "rule": {
+                  "shape": "circle"
+                }
+              }
+            ],
+            "hint": "Сверь только тот признак, который указан на лотке."
+          },
+          {
+            "parcel": {
+              "shape": "triangle",
+              "stripes": 2
+            },
+            "trays": [
+              {
+                "id": "a",
+                "rule": {
+                  "shape": "triangle",
+                  "stripes": 2
+                }
+              },
+              {
+                "id": "b",
+                "rule": {
+                  "shape": "triangle",
+                  "stripes": 0
+                }
+              },
+              {
+                "id": "c",
+                "rule": {
+                  "shape": "square",
+                  "stripes": 2
+                }
+              }
+            ],
+            "hint": "Совпали форма и полоски? Нужны оба признака."
+          },
+          {
+            "parcel": {
+              "shape": "triangle",
+              "stripes": 1
+            },
+            "trays": [
+              {
+                "id": "a",
+                "rule": {
+                  "shape": "triangle",
+                  "notStripes": 2
+                }
+              },
+              {
+                "id": "b",
+                "rule": {
+                  "notShape": "triangle",
+                  "stripes": 1
+                }
+              },
+              {
+                "id": "c",
+                "rule": {
+                  "shape": "triangle",
+                  "stripes": 2
+                }
+              }
+            ],
+            "hint": "Посмотри, к чему относится слово «кроме»: к форме или к полоскам."
+          }
+        ]
+      }
+    },
+    {
+      "id": "sort-address-03",
+      "genre": "sort-mail",
+      "difficulty": 1,
+      "instruction": "Открытка с мостиком",
+      "hint": "Сверь марку с табличкой лотка.",
+      "config": {
+        "levels": [
+          {
+            "parcel": {
+              "shape": "star",
+              "stripes": 1
+            },
+            "trays": [
+              {
+                "id": "a",
+                "rule": {
+                  "stripes": 0
+                }
+              },
+              {
+                "id": "b",
+                "rule": {
+                  "stripes": 2
+                }
+              },
+              {
+                "id": "c",
+                "rule": {
+                  "stripes": 1
+                }
+              }
+            ],
+            "hint": "Сверь только тот признак, который указан на лотке."
+          },
+          {
+            "parcel": {
+              "shape": "star",
+              "stripes": 1
+            },
+            "trays": [
+              {
+                "id": "a",
+                "rule": {
+                  "shape": "star",
+                  "stripes": 2
+                }
+              },
+              {
+                "id": "b",
+                "rule": {
+                  "shape": "star",
+                  "stripes": 1
+                }
+              },
+              {
+                "id": "c",
+                "rule": {
+                  "shape": "square",
+                  "stripes": 1
+                }
+              }
+            ],
+            "hint": "Совпали форма и полоски? Нужны оба признака."
+          },
+          {
+            "parcel": {
+              "shape": "star",
+              "stripes": 1
+            },
+            "trays": [
+              {
+                "id": "a",
+                "rule": {
+                  "notShape": "star",
+                  "stripes": 1
+                }
+              },
+              {
+                "id": "b",
+                "rule": {
+                  "shape": "star",
+                  "stripes": 2
+                }
+              },
+              {
+                "id": "c",
+                "rule": {
+                  "notShape": "circle",
+                  "stripes": 1
+                }
+              }
+            ],
+            "hint": "Посмотри, к чему относится слово «кроме»: к форме или к полоскам."
+          }
+        ]
+      }
+    },
+    {
+      "id": "sort-address-04",
+      "genre": "sort-mail",
+      "difficulty": 1,
+      "instruction": "Коробка с колокольчиком",
+      "hint": "Сверь марку с табличкой лотка.",
+      "config": {
+        "levels": [
+          {
+            "parcel": {
+              "shape": "square",
+              "stripes": 0
+            },
+            "trays": [
+              {
+                "id": "a",
+                "rule": {
+                  "shape": "square"
+                }
+              },
+              {
+                "id": "b",
+                "rule": {
+                  "shape": "circle"
+                }
+              },
+              {
+                "id": "c",
+                "rule": {
+                  "shape": "star"
+                }
+              }
+            ],
+            "hint": "Сверь только тот признак, который указан на лотке."
+          },
+          {
+            "parcel": {
+              "shape": "square",
+              "stripes": 0
+            },
+            "trays": [
+              {
+                "id": "a",
+                "rule": {
+                  "shape": "square",
+                  "stripes": 2
+                }
+              },
+              {
+                "id": "b",
+                "rule": {
+                  "shape": "circle",
+                  "stripes": 0
+                }
+              },
+              {
+                "id": "c",
+                "rule": {
+                  "shape": "square",
+                  "stripes": 0
+                }
+              }
+            ],
+            "hint": "Совпали форма и полоски? Нужны оба признака."
+          },
+          {
+            "parcel": {
+              "shape": "square",
+              "stripes": 0
+            },
+            "trays": [
+              {
+                "id": "a",
+                "rule": {
+                  "shape": "square",
+                  "stripes": 1
+                }
+              },
+              {
+                "id": "b",
+                "rule": {
+                  "shape": "square",
+                  "notStripes": 2
+                }
+              },
+              {
+                "id": "c",
+                "rule": {
+                  "notShape": "square",
+                  "stripes": 0
+                }
+              }
+            ],
+            "hint": "Посмотри, к чему относится слово «кроме»: к форме или к полоскам."
+          }
+        ]
+      }
+    },
+    {
+      "id": "sort-address-05",
+      "genre": "sort-mail",
+      "difficulty": 1,
+      "instruction": "Открытка с флюгером",
+      "hint": "Сверь марку с табличкой лотка.",
+      "config": {
+        "levels": [
+          {
+            "parcel": {
+              "shape": "circle",
+              "stripes": 2
+            },
+            "trays": [
+              {
+                "id": "a",
+                "rule": {
+                  "stripes": 1
+                }
+              },
+              {
+                "id": "b",
+                "rule": {
+                  "stripes": 2
+                }
+              },
+              {
+                "id": "c",
+                "rule": {
+                  "stripes": 0
+                }
+              }
+            ],
+            "hint": "Сверь только тот признак, который указан на лотке."
+          },
+          {
+            "parcel": {
+              "shape": "circle",
+              "stripes": 2
+            },
+            "trays": [
+              {
+                "id": "a",
+                "rule": {
+                  "shape": "circle",
+                  "stripes": 2
+                }
+              },
+              {
+                "id": "b",
+                "rule": {
+                  "shape": "triangle",
+                  "stripes": 2
+                }
+              },
+              {
+                "id": "c",
+                "rule": {
+                  "shape": "circle",
+                  "stripes": 1
+                }
+              }
+            ],
+            "hint": "Совпали форма и полоски? Нужны оба признака."
+          },
+          {
+            "parcel": {
+              "shape": "circle",
+              "stripes": 2
+            },
+            "trays": [
+              {
+                "id": "a",
+                "rule": {
+                  "notShape": "triangle",
+                  "stripes": 2
+                }
+              },
+              {
+                "id": "b",
+                "rule": {
+                  "shape": "circle",
+                  "notStripes": 2
+                }
+              },
+              {
+                "id": "c",
+                "rule": {
+                  "shape": "triangle",
+                  "notStripes": 1
+                }
+              }
+            ],
+            "hint": "Посмотри, к чему относится слово «кроме»: к форме или к полоскам."
+          }
+        ]
+      }
+    },
+    {
+      "id": "sort-address-06",
+      "genre": "sort-mail",
+      "difficulty": 1,
+      "instruction": "Свёрток с лентой",
+      "hint": "Сверь марку с табличкой лотка.",
+      "config": {
+        "levels": [
+          {
+            "parcel": {
+              "shape": "triangle",
+              "stripes": 0
+            },
+            "trays": [
+              {
+                "id": "a",
+                "rule": {
+                  "shape": "square"
+                }
+              },
+              {
+                "id": "b",
+                "rule": {
+                  "shape": "star"
+                }
+              },
+              {
+                "id": "c",
+                "rule": {
+                  "shape": "triangle"
+                }
+              }
+            ],
+            "hint": "Сверь только тот признак, который указан на лотке."
+          },
+          {
+            "parcel": {
+              "shape": "triangle",
+              "stripes": 0
+            },
+            "trays": [
+              {
+                "id": "a",
+                "rule": {
+                  "shape": "triangle",
+                  "stripes": 1
+                }
+              },
+              {
+                "id": "b",
+                "rule": {
+                  "shape": "triangle",
+                  "stripes": 0
+                }
+              },
+              {
+                "id": "c",
+                "rule": {
+                  "shape": "star",
+                  "stripes": 0
+                }
+              }
+            ],
+            "hint": "Совпали форма и полоски? Нужны оба признака."
+          },
+          {
+            "parcel": {
+              "shape": "triangle",
+              "stripes": 0
+            },
+            "trays": [
+              {
+                "id": "a",
+                "rule": {
+                  "shape": "triangle",
+                  "notStripes": 0
+                }
+              },
+              {
+                "id": "b",
+                "rule": {
+                  "notShape": "triangle",
+                  "stripes": 0
+                }
+              },
+              {
+                "id": "c",
+                "rule": {
+                  "shape": "triangle",
+                  "notStripes": 1
+                }
+              }
+            ],
+            "hint": "Посмотри, к чему относится слово «кроме»: к форме или к полоскам."
+          }
+        ]
+      }
+    },
+    {
+      "id": "sort-address-07",
+      "genre": "sort-mail",
+      "difficulty": 1,
+      "instruction": "Открытка для парома",
+      "hint": "Сверь марку с табличкой лотка.",
+      "config": {
+        "levels": [
+          {
+            "parcel": {
+              "shape": "star",
+              "stripes": 2
+            },
+            "trays": [
+              {
+                "id": "a",
+                "rule": {
+                  "stripes": 2
+                }
+              },
+              {
+                "id": "b",
+                "rule": {
+                  "stripes": 0
+                }
+              },
+              {
+                "id": "c",
+                "rule": {
+                  "stripes": 1
+                }
+              }
+            ],
+            "hint": "Сверь только тот признак, который указан на лотке."
+          },
+          {
+            "parcel": {
+              "shape": "star",
+              "stripes": 2
+            },
+            "trays": [
+              {
+                "id": "a",
+                "rule": {
+                  "shape": "star",
+                  "stripes": 2
+                }
+              },
+              {
+                "id": "b",
+                "rule": {
+                  "shape": "square",
+                  "stripes": 2
+                }
+              },
+              {
+                "id": "c",
+                "rule": {
+                  "shape": "star",
+                  "stripes": 0
+                }
+              }
+            ],
+            "hint": "Совпали форма и полоски? Нужны оба признака."
+          },
+          {
+            "parcel": {
+              "shape": "star",
+              "stripes": 2
+            },
+            "trays": [
+              {
+                "id": "a",
+                "rule": {
+                  "notShape": "star",
+                  "stripes": 2
+                }
+              },
+              {
+                "id": "b",
+                "rule": {
+                  "shape": "star",
+                  "notStripes": 0
+                }
+              },
+              {
+                "id": "c",
+                "rule": {
+                  "shape": "square",
+                  "notStripes": 1
+                }
+              }
+            ],
+            "hint": "Посмотри, к чему относится слово «кроме»: к форме или к полоскам."
+          }
+        ]
+      }
+    },
+    {
+      "id": "sort-address-08",
+      "genre": "sort-mail",
+      "difficulty": 1,
+      "instruction": "Линза для маяка",
+      "hint": "Сверь марку с табличкой лотка.",
+      "config": {
+        "levels": [
+          {
+            "parcel": {
+              "shape": "square",
+              "stripes": 1
+            },
+            "trays": [
+              {
+                "id": "a",
+                "rule": {
+                  "shape": "triangle"
+                }
+              },
+              {
+                "id": "b",
+                "rule": {
+                  "shape": "square"
+                }
+              },
+              {
+                "id": "c",
+                "rule": {
+                  "shape": "star"
+                }
+              }
+            ],
+            "hint": "Сверь только тот признак, который указан на лотке."
+          },
+          {
+            "parcel": {
+              "shape": "square",
+              "stripes": 1
+            },
+            "trays": [
+              {
+                "id": "a",
+                "rule": {
+                  "shape": "circle",
+                  "stripes": 1
+                }
+              },
+              {
+                "id": "b",
+                "rule": {
+                  "shape": "square",
+                  "stripes": 0
+                }
+              },
+              {
+                "id": "c",
+                "rule": {
+                  "shape": "square",
+                  "stripes": 1
+                }
+              }
+            ],
+            "hint": "Совпали форма и полоски? Нужны оба признака."
+          },
+          {
+            "parcel": {
+              "shape": "square",
+              "stripes": 1
+            },
+            "trays": [
+              {
+                "id": "a",
+                "rule": {
+                  "shape": "square",
+                  "notStripes": 2
+                }
+              },
+              {
+                "id": "b",
+                "rule": {
+                  "notShape": "square",
+                  "stripes": 1
+                }
+              },
+              {
+                "id": "c",
+                "rule": {
+                  "shape": "square",
+                  "stripes": 2
+                }
+              }
+            ],
+            "hint": "Посмотри, к чему относится слово «кроме»: к форме или к полоскам."
+          }
+        ]
+      }
+    }
+  ]
+}

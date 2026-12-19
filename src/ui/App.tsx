@@ -3,6 +3,7 @@ import { createRun, runReducer, TASKS_PER_LESSON } from '../engine/run'
 import { Board,getCard,postalLesson } from '../tasks/truth-check/scene'
 import { blankProgress,readProgress,recordFinish,writeProgress } from '../storage/browser'
 import { curriculum,getLesson } from '../content/curriculum'
+import { sortMailSchema,sortMailTask } from '../tasks/sort-mail'
 import { findStampsSchema,findStampsTask } from '../tasks/find-stamps'
 import type { AgeMode,TaskContext } from '../engine/contracts'
 import type { Progress } from '../storage/progress-schema'
@@ -41,6 +42,8 @@ export function App() {
   const lesson=getLesson(run.lessonId)
   const current=lesson.tasks[run.taskIndex]
   const stamps=current?.genre==='find-stamps'?findStampsSchema.parse(current.config):null
+  const parcel=current?.genre==='sort-mail'?sortMailSchema.parse(current.config):null
+  const alternate=stamps||parcel
   const context:TaskContext={mode:run.mode,difficulty:run.difficulty,attempt:run.attempt,signal:new AbortController().signal}
 
   useEffect(()=>{ heading.current?.focus() },[run.phase,run.taskIndex])
@@ -79,9 +82,14 @@ export function App() {
     const checked=findStampsTask.validate(stamps,ids,context)
     apply({type:'answer',taskIndex:run.taskIndex,result:checked.kind})
   }
+  function checkTray(id:string) {
+    if(!parcel)return
+    apply({type:'answer',taskIndex:run.taskIndex,result:sortMailTask.validate(parcel,id,context).kind})
+  }
   const best = progress.completed[postalLesson.id]??0
   const second=curriculum[1]
   const stampBest=progress.completed[second.id]??0
+  const third=curriculum[2],sortBest=progress.completed[third.id]??0
   return <div className="course">
     <header className="course-header">
       <span className="wordmark"><span aria-hidden="true">✦</span> Почта островов ветра</span>
@@ -115,6 +123,14 @@ export function App() {
           </div>
           {best>0 && <div className="level-select"><button className="primary" type="button" onClick={()=>start(progress.settings.mode,second.id)}>Играть: Форма марки</button></div>}
         </section>
+        <section className="island-card" aria-labelledby="sort-title">
+          <span className="island-number" aria-hidden="true">03</span>
+          <div className="island-info"><div className="eyebrow dark">ПРИЧАЛ МЕТОК · УРОК 2</div>
+            <h2 id="sort-title">{third.title}</h2><p>{stampBest?'Найди нужный лоток для посылки.':'Откроется после урока «Форма марки».'}</p>
+            {sortBest>0 && <p className="best">Лучший результат за «Сверяем адреса»: {sortBest} из 3 звёзд</p>}
+          </div>
+          {stampBest>0 && <div className="level-select"><button className="primary" type="button" onClick={()=>start(progress.settings.mode,third.id)}>Играть: Сверяем адреса</button></div>}
+        </section>
         <p className="map-caption">♥ Без аккаунта. Результаты остаются на этом устройстве.</p>
       </div>}
       {run.phase==='playing' && <section className="session" aria-labelledby="card-title">
@@ -125,10 +141,10 @@ export function App() {
         </div>
         <div className="task-card">
           <p className="eyebrow dark">{run.taskIndex===0?'РАЗМИНКА':'ПОЧТОВАЯ КАРТОЧКА'}</p>
-          <p className="instruction">{stamps?current.instruction:task.instruction}</p>
-          <h1 id="card-title" ref={heading} tabIndex={-1}>{stamps?'Найди подходящие марки':card.statement}</h1>
-          {stamps?<div key={current.id} className="stamp-panel" inert={run.feedback==='correct'}>
-             {findStampsTask.render(stamps,context,checkStamps)}
+          <p className="instruction">{alternate?current.instruction:task.instruction}</p>
+          <h1 id="card-title" ref={heading} tabIndex={-1}>{stamps?'Найди подходящие марки':parcel?'Найди лоток для посылки':card.statement}</h1>
+          {alternate?<div key={current.id} className="stamp-panel" inert={run.feedback==='correct'}>
+             {stamps?findStampsTask.render(stamps,context,checkStamps):parcel?sortMailTask.render(parcel,context,checkTray):null}
           </div>:<>
           {card.rule && <p className="rule">{card.rule}</p>}
           <Board items={card.board} arrows={task.id==='path'||task.id==='order'}/>
@@ -138,8 +154,8 @@ export function App() {
               onClick={()=>pick(value)}><span aria-hidden="true">{value?'✓':'≠'}</span>{value?'Правда':'Ложь'}</button>)}
           </div></>}
           <div className="feedback" aria-live="polite">
-            {run.feedback==='correct' ? <p><strong>Верно!</strong> {stamps?'Ты отметил все подходящие марки.':card.why}</p> :
-              run.feedback==='retry' || hint ? <p><strong>{run.feedback==='retry'?'Попробуй ещё раз.':'Подсказка.'}</strong> {stamps?findStampsTask.hint(stamps,context):card.hint}</p> :
+            {run.feedback==='correct' ? <p><strong>Верно!</strong> {stamps?'Ты отметил все подходящие марки.':parcel?'Этот лоток подходит для посылки.':card.why}</p> :
+              run.feedback==='retry' || hint ? <p><strong>{run.feedback==='retry'?'Попробуй ещё раз.':'Подсказка.'}</strong> {stamps?findStampsTask.hint(stamps,context):parcel?sortMailTask.hint(parcel,context):card.hint}</p> :
               <p>{run.taskIndex===0?'На разминке можно сразу открыть подсказку.':'Выбирай без спешки.'}</p>}
           </div>
           <div className="task-controls">
