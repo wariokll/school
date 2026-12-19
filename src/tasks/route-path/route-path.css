@@ -1,0 +1,65 @@
+.route-path__instruction { font-weight: 700; }
+.route-path__grid {
+  width: min(100%, 22rem);
+  border-collapse: separate;
+  border-spacing: 3px;
+  table-layout: fixed;
+}
+.route-path__grid td {
+  height: 2.8rem;
+  padding: .15rem;
+  border: 1px solid #264a59;
+  border-radius: .4rem;
+  color: #173a47;
+  background: #fff;
+  text-align: center;
+}
+.route-path__grid td[data-kind="wall"] {
+  color: #fff;
+  background: #304357;
+}
+.route-path__grid td[data-kind="start"], .route-path__grid td[data-kind="goal"] { border-width: 2px; }
+.route-path__grid td[data-visited="true"] { background: #e2f5ef; }
+.route-path__grid td[data-current="true"] { outline: 2px solid #264a59; outline-offset: -4px; }
+.route-path__grid td small { display: block; font-size: .73rem; }
+.route-path__sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.route-path__directions, .route-path__controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .5rem;
+  margin-block: .5rem;
+}
+.route-path button {
+  min-block-size: 64px;
+  min-inline-size: 64px;
+  border: 2px solid #264a59;
+  border-radius: .65rem;
+  padding: .5rem;
+  color: #173a47;
+  background: #fff;
+  font: inherit;
+}
+.route-path button:focus-visible {
+  outline: 4px solid #764ac2;
+  outline-offset: 3px;
+  box-shadow: 0 0 0 3px #fff;
+}
+.route-path button:disabled {
+  color: #495c65;
+  border-color: #667780;
+  background: #e9edf0;
+}
+@media (prefers-reduced-motion: reduce) {
+  .route-path * {
+    animation: none;
+    transition: none;
+  }
+}

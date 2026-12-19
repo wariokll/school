@@ -3,6 +3,7 @@ import { createRun, runReducer, TASKS_PER_LESSON } from '../engine/run'
 import { Board,getCard,postalLesson } from '../tasks/truth-check/scene'
 import { blankProgress,readProgress,recordFinish,writeProgress } from '../storage/browser'
 import { curriculum,getLesson } from '../content/curriculum'
+import { routePathSchema,routePathTask,type RouteDirection } from '../tasks/route-path'
 import { findChangeSchema,findChangeTask } from '../tasks/find-change'
 import { lightSequenceSchema,lightSequenceTask,type LightId } from '../tasks/light-sequence'
 import { sortMailSchema,sortMailTask } from '../tasks/sort-mail'
@@ -47,7 +48,8 @@ export function App() {
   const parcel=current?.genre==='sort-mail'?sortMailSchema.parse(current.config):null
   const lights=current?.genre==='light-sequence'?lightSequenceSchema.parse(current.config):null
   const windows=current?.genre==='find-change'?findChangeSchema.parse(current.config):null
-  const alternate=stamps||parcel||lights||windows
+  const route=current?.genre==='route-path'?routePathSchema.parse(current.config):null
+  const alternate=stamps||parcel||lights||windows||route
   const context:TaskContext={mode:run.mode,difficulty:run.difficulty,attempt:run.attempt,signal:new AbortController().signal}
 
   useEffect(()=>{ heading.current?.focus() },[run.phase,run.taskIndex])
@@ -98,12 +100,17 @@ export function App() {
     if(!windows)return
     apply({type:'answer',taskIndex:run.taskIndex,result:findChangeTask.validate(windows,ids,context).kind})
   }
+  function checkRoute(steps:readonly RouteDirection[]) {
+    if(!route)return
+    apply({type:'answer',taskIndex:run.taskIndex,result:routePathTask.validate(route,steps,context).kind})
+  }
   const best = progress.completed[postalLesson.id]??0
   const second=curriculum[1]
   const stampBest=progress.completed[second.id]??0
   const third=curriculum[2],sortBest=progress.completed[third.id]??0
   const fourth=curriculum[3],memoryBest=progress.completed[fourth.id]??0
   const fifth=curriculum[4],windowsBest=progress.completed[fifth.id]??0
+  const sixth=curriculum[5],routeBest=progress.completed[sixth.id]??0
   return <div className="course">
     <header className="course-header">
       <span className="wordmark"><span aria-hidden="true">✦</span> Почта островов ветра</span>
@@ -161,6 +168,14 @@ export function App() {
           </div>
           {memoryBest>0 && <div className="level-select"><button className="primary" type="button" onClick={()=>start(progress.settings.mode,fifth.id)}>Играть: Кто погас</button></div>}
         </section>
+        <section className="island-card" aria-labelledby="route-title">
+          <span className="island-number" aria-hidden="true">06</span>
+          <div className="island-info"><div className="eyebrow dark">ТРОПЫ МЕЛЬНИЦ · УРОК 1</div>
+            <h2 id="route-title">{sixth.title}</h2><p>{best?'Проведи почтальона от причала к ящику.':'Откроется после вводного занятия.'}</p>
+            {routeBest>0 && <p className="best">Лучший результат за «Клетка за клеткой»: {routeBest} из 3 звёзд</p>}
+          </div>
+          {best>0 && <div className="level-select"><button className="primary" type="button" onClick={()=>start(progress.settings.mode,sixth.id)}>Играть: Клетка за клеткой</button></div>}
+        </section>
         <p className="map-caption">♥ Без аккаунта. Результаты остаются на этом устройстве.</p>
       </div>}
       {run.phase==='playing' && <section className="session" aria-labelledby="card-title">
@@ -172,9 +187,9 @@ export function App() {
         <div className="task-card">
           <p className="eyebrow dark">{run.taskIndex===0?'РАЗМИНКА':'ПОЧТОВАЯ КАРТОЧКА'}</p>
           <p className="instruction">{alternate?current.instruction:task.instruction}</p>
-          <h1 id="card-title" ref={heading} tabIndex={-1}>{stamps?'Найди подходящие марки':parcel?'Найди лоток для посылки':lights?'Повтори порядок огней':windows?'Проверь, какие окна изменились':card.statement}</h1>
+          <h1 id="card-title" ref={heading} tabIndex={-1}>{stamps?'Найди подходящие марки':parcel?'Найди лоток для посылки':lights?'Повтори порядок огней':windows?'Проверь, какие окна изменились':route?'Проложи маршрут':card.statement}</h1>
           {alternate?<div key={current.id} className="stamp-panel" inert={run.feedback==='correct'}>
-             {stamps?findStampsTask.render(stamps,context,checkStamps):parcel?sortMailTask.render(parcel,context,checkTray):lights?lightSequenceTask.render(lights,context,checkLights):windows?findChangeTask.render(windows,context,checkWindows):null}
+             {stamps?findStampsTask.render(stamps,context,checkStamps):parcel?sortMailTask.render(parcel,context,checkTray):lights?lightSequenceTask.render(lights,context,checkLights):windows?findChangeTask.render(windows,context,checkWindows):route?routePathTask.render(route,context,checkRoute):null}
           </div>:<>
           {card.rule && <p className="rule">{card.rule}</p>}
           <Board items={card.board} arrows={task.id==='path'||task.id==='order'}/>
@@ -184,8 +199,8 @@ export function App() {
               onClick={()=>pick(value)}><span aria-hidden="true">{value?'✓':'≠'}</span>{value?'Правда':'Ложь'}</button>)}
           </div></>}
           <div className="feedback" aria-live="polite">
-            {run.feedback==='correct' ? <p><strong>Верно!</strong> {stamps?'Ты отметил все подходящие марки.':parcel?'Этот лоток подходит для посылки.':lights?'Огни загорелись в нужном порядке.':windows?'Найдены все изменившиеся окна.':card.why}</p> :
-              run.feedback==='retry' || hint ? <p><strong>{run.feedback==='retry'?'Попробуй ещё раз.':'Подсказка.'}</strong> {stamps?findStampsTask.hint(stamps,context):parcel?sortMailTask.hint(parcel,context):lights?lightSequenceTask.hint(lights,context):windows?findChangeTask.hint(windows,context):card.hint}</p> :
+            {run.feedback==='correct' ? <p><strong>Верно!</strong> {stamps?'Ты отметил все подходящие марки.':parcel?'Этот лоток подходит для посылки.':lights?'Огни загорелись в нужном порядке.':windows?'Найдены все изменившиеся окна.':route?'Почтальон добрался до ящика.':card.why}</p> :
+              run.feedback==='retry' || hint ? <p><strong>{run.feedback==='retry'?'Попробуй ещё раз.':'Подсказка.'}</strong> {stamps?findStampsTask.hint(stamps,context):parcel?sortMailTask.hint(parcel,context):lights?lightSequenceTask.hint(lights,context):windows?findChangeTask.hint(windows,context):route?routePathTask.hint(route,context):card.hint}</p> :
               <p>{run.taskIndex===0?'На разминке можно сразу открыть подсказку.':'Выбирай без спешки.'}</p>}
           </div>
           <div className="task-controls">

@@ -4,10 +4,11 @@ import { findStampsSchema,matchingStampIds } from '../tasks/find-stamps'
 import { matchingTrayId,sortMailSchema } from '../tasks/sort-mail'
 import { lightSequenceSchema } from '../tasks/light-sequence'
 import { changedWindowIds,findChangeSchema } from '../tasks/find-change'
+import { routePathSchema,routePathTask } from '../tasks/route-path'
 import type { Difficulty } from '../engine/contracts'
 test('find-stamps lesson has one immutable slot per card and three validated levels',()=>{
   const keys=['ac bd ac bd b abd bc ad','bce bde acf ace af abd bdf adf','bg cg af df fh ace dg cg']
-  expect(curriculum.map(x=>x.tasks.length)).toEqual([8,8,8,8,8])
+  expect(curriculum.map(x=>x.tasks.length)).toEqual([8,8,8,8,8,8])
   const config=curriculum[1].tasks.map(t=>findStampsSchema.parse(t.config))
   for(const d of [1,2,3] as const satisfies readonly Difficulty[])
     expect(config.map(c=>[...matchingStampIds(c,d)].sort().join('')).join(' ')).toBe(keys[d-1])
@@ -33,4 +34,12 @@ test('all 24 window scenes keep their independently read change keys',()=>{
   const config=curriculum[4].tasks.map(t=>findChangeSchema.parse(t.config))
   for(const d of [1,2,3] as const satisfies readonly Difficulty[])
     expect(config.map(c=>[...changedWindowIds(c,d)].sort().map(x=>x.slice(-1)).join('')).join(' ')).toBe(keys[d-1])
+})
+
+test('route-cell has 24 valid boards and accepts two independently checked ways around a fence',()=>{
+  const config=curriculum[5].tasks.map(t=>routePathSchema.parse(t.config))
+  const context={difficulty:1,mode:'junior',attempt:1,signal:new AbortController().signal} as const
+  expect(routePathTask.validate(config[4],['up','right','right','down'],context).kind).toBe('correct')
+  expect(routePathTask.validate(config[4],['down','right','right','up'],context).kind).toBe('correct')
+  expect(routePathTask.validate(config[4],['right','right'],context).kind).toBe('retry')
 })
