@@ -1,0 +1,17 @@
+{
+  "id": "./",
+  "name": "Почта островов ветра",
+  "short_name": "Почта островов",
+  "description": "Учебная игра с заданиями и уроками без интернета.",
+  "lang": "ru",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#163e54",
+  "theme_color": "#163e54",
+  "icons": [
+    { "src": "pwa/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "pwa/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "pwa/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

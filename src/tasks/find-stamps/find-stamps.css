@@ -1,0 +1,68 @@
+.stamp-find {
+  min-inline-size: 0;
+  margin: 0;
+  padding: .5rem;
+  border: 0;
+}
+.stamp-find legend {
+  padding: 0;
+  font-weight: 700;
+}
+.stamp-find__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 8rem), 1fr));
+  gap: .5rem;
+  margin-block: .5rem .75rem;
+}
+.stamp-find__option, .stamp-find__submit {
+  min-block-size: 64px;
+  min-inline-size: 64px;
+  border: 2px solid #264a59;
+  border-radius: .65rem;
+  background: #fff;
+  color: #173a47;
+  font: inherit;
+}
+.stamp-find__option {
+  position: relative;
+  display: grid;
+  place-items: center;
+  align-content: center;
+  padding: .5rem;
+}
+.stamp-find__option[aria-pressed="true"] {
+  outline: 2px solid #264a59;
+  outline-offset: -5px;
+  background: #e2f5ef;
+}
+.stamp-find__option:focus-visible, .stamp-find__submit:focus-visible {
+  outline: 3px solid #503776;
+  outline-offset: 2px;
+}
+.stamp-find__icon {
+  width: 3rem;
+  height: 3rem;
+  fill: #27604b;
+}
+.stamp-find__stripes {
+  stroke: #fff;
+  stroke-width: 3;
+  stroke-linecap: round;
+}
+.stamp-find__check {
+  position: absolute;
+  inset-block-start: .25rem;
+  inset-inline-end: .4rem;
+  font-weight: 800;
+}
+.stamp-find__submit {
+  padding-inline: 1rem;
+  background: #264a59;
+  color: #fff;
+  font-weight: 700;
+}
+.stamp-find__submit:disabled {
+  border-color: #667780;
+  background: #e9edf0;
+  color: #495c65;
+}

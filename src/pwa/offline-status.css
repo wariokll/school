@@ -1,0 +1,14 @@
+.island-offline-status {
+  margin: 0;
+  padding: .5rem 1rem;
+  text-align: center;
+  font: inherit;
+  font-size: .875rem;
+  color: #eef9ff;
+  background: #163e54;
+}
+
+.island-offline-status[data-offline="true"] {
+  color: #341f07;
+  background: #ffdf97;
+}

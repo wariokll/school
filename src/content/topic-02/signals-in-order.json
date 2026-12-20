@@ -1,0 +1,297 @@
+{
+  "schemaVersion": 1,
+  "id": "signals-in-order",
+  "title": "Сигналы по порядку",
+  "intro": "Смотритель оставляет путь в цепочке огней. Запомни значки по порядку, затем повтори цепочку. Не спеши.",
+  "estimatedMinutes": 8,
+  "tasks": [
+    {
+      "id": "signals-in-order-01",
+      "genre": "light-sequence",
+      "difficulty": 1,
+      "instruction": "От ворот к лавке",
+      "hint": "Начни с первого номера и двигайся по порядку.",
+      "config": {
+        "levels": [
+          {
+            "sequence": [
+              "amber-circle",
+              "blue-square"
+            ],
+            "hint": "Назови формы в порядке показа."
+          },
+          {
+            "sequence": [
+              "amber-circle",
+              "blue-square",
+              "green-triangle"
+            ],
+            "hint": "Скажи формы по одной, не перескакивая через номера."
+          },
+          {
+            "sequence": [
+              "amber-circle",
+              "blue-square",
+              "violet-star",
+              "green-triangle",
+              "violet-star"
+            ],
+            "hint": "Собери в памяти первые два огня, затем последние три."
+          }
+        ]
+      }
+    },
+    {
+      "id": "signals-in-order-02",
+      "genre": "light-sequence",
+      "difficulty": 1,
+      "instruction": "Другая дорожка",
+      "hint": "Проверь, где начинается именно эта цепочка.",
+      "config": {
+        "levels": [
+          {
+            "sequence": [
+              "blue-square",
+              "amber-circle"
+            ],
+            "hint": "Не повторяй прошлый ответ: начало у этой цепочки другое."
+          },
+          {
+            "sequence": [
+              "blue-square",
+              "amber-circle",
+              "green-triangle"
+            ],
+            "hint": "Сначала найди первый знак, потом прочитай цепочку до конца."
+          },
+          {
+            "sequence": [
+              "blue-square",
+              "violet-star",
+              "amber-circle",
+              "green-triangle",
+              "violet-star"
+            ],
+            "hint": "Сравни свой первый и последний огонь с теми, что видел."
+          }
+        ]
+      }
+    },
+    {
+      "id": "signals-in-order-03",
+      "genre": "light-sequence",
+      "difficulty": 1,
+      "instruction": "Маячок на посту",
+      "hint": "Один и тот же огонь может встретиться снова.",
+      "config": {
+        "levels": [
+          {
+            "sequence": [
+              "amber-circle",
+              "green-triangle"
+            ],
+            "hint": "Запомни, какой знак идёт первым и какой за ним."
+          },
+          {
+            "sequence": [
+              "blue-square",
+              "blue-square",
+              "amber-circle"
+            ],
+            "hint": "Если два соседних огня одинаковые, сохрани оба."
+          },
+          {
+            "sequence": [
+              "blue-square",
+              "blue-square",
+              "amber-circle",
+              "violet-star",
+              "green-triangle"
+            ],
+            "hint": "Запомни соседние одинаковые огни как пару, затем посмотри, что идёт дальше."
+          }
+        ]
+      }
+    },
+    {
+      "id": "signals-in-order-04",
+      "genre": "light-sequence",
+      "difficulty": 1,
+      "instruction": "Обход фонарей",
+      "hint": "Следи за номерами, даже если видишь знакомый знак.",
+      "config": {
+        "levels": [
+          {
+            "sequence": [
+              "green-triangle",
+              "amber-circle"
+            ],
+            "hint": "Формы знакомые, но отвечай в порядке этого показа."
+          },
+          {
+            "sequence": [
+              "green-triangle",
+              "amber-circle",
+              "green-triangle"
+            ],
+            "hint": "При повторе формы проверь, что стояло между её двумя появлениями."
+          },
+          {
+            "sequence": [
+              "green-triangle",
+              "blue-square",
+              "green-triangle",
+              "violet-star",
+              "amber-circle"
+            ],
+            "hint": "Если форма вернулась, вспомни, после какого огня это случилось."
+          }
+        ]
+      }
+    },
+    {
+      "id": "signals-in-order-05",
+      "genre": "light-sequence",
+      "difficulty": 1,
+      "instruction": "Две части пути",
+      "hint": "Длинную цепочку удобнее запомнить по частям.",
+      "config": {
+        "levels": [
+          {
+            "sequence": [
+              "blue-square",
+              "violet-star"
+            ],
+            "hint": "Запомни эти два огня одним коротким кусочком."
+          },
+          {
+            "sequence": [
+              "violet-star",
+              "green-triangle",
+              "blue-square"
+            ],
+            "hint": "Запомни первые два вместе. Потом добавь последний."
+          },
+          {
+            "sequence": [
+              "violet-star",
+              "green-triangle",
+              "blue-square",
+              "amber-circle",
+              "green-triangle"
+            ],
+            "hint": "Запомни первые три как одну часть, а последние два как другую."
+          }
+        ]
+      }
+    },
+    {
+      "id": "signals-in-order-06",
+      "genre": "light-sequence",
+      "difficulty": 1,
+      "instruction": "Сигналы у башенки",
+      "hint": "Не меняй местами похожие кусочки цепочки.",
+      "config": {
+        "levels": [
+          {
+            "sequence": [
+              "violet-star",
+              "blue-square"
+            ],
+            "hint": "Прочитай знаки слева направо."
+          },
+          {
+            "sequence": [
+              "amber-circle",
+              "blue-square",
+              "blue-square"
+            ],
+            "hint": "Если в конце пара, не забудь второй знак этой пары."
+          },
+          {
+            "sequence": [
+              "violet-star",
+              "amber-circle",
+              "green-triangle",
+              "blue-square",
+              "blue-square"
+            ],
+            "hint": "Сначала вспомни начало, а для конца запомни отдельно, сколько раз повторился огонь."
+          }
+        ]
+      }
+    },
+    {
+      "id": "signals-in-order-07",
+      "genre": "light-sequence",
+      "difficulty": 1,
+      "instruction": "Сигнал возвращается",
+      "hint": "Повторный сигнал занимал отдельное место в цепочке.",
+      "config": {
+        "levels": [
+          {
+            "sequence": [
+              "green-triangle",
+              "violet-star"
+            ],
+            "hint": "Не теряй порядок, когда остаются только кнопки."
+          },
+          {
+            "sequence": [
+              "green-triangle",
+              "blue-square",
+              "green-triangle"
+            ],
+            "hint": "Проверь, какой знак стоял между повторяющимися."
+          },
+          {
+            "sequence": [
+              "amber-circle",
+              "green-triangle",
+              "violet-star",
+              "green-triangle",
+              "amber-circle"
+            ],
+            "hint": "Начало и конец могут совпасть. Отдельно запомни, что было между ними."
+          }
+        ]
+      }
+    },
+    {
+      "id": "signals-in-order-08",
+      "genre": "light-sequence",
+      "difficulty": 1,
+      "instruction": "Ключ у калитки",
+      "hint": "Перед ответом мысленно повтори цепочку ещё раз.",
+      "config": {
+        "levels": [
+          {
+            "sequence": [
+              "violet-star",
+              "green-triangle"
+            ],
+            "hint": "Начни с первого номера, не с самого яркого огня."
+          },
+          {
+            "sequence": [
+              "green-triangle",
+              "violet-star",
+              "amber-circle"
+            ],
+            "hint": "Произнеси три формы по порядку про себя."
+          },
+          {
+            "sequence": [
+              "blue-square",
+              "amber-circle",
+              "violet-star",
+              "blue-square",
+              "amber-circle"
+            ],
+            "hint": "Заметь, повторяется ли знакомая пара, и не потеряй знак между парами."
+          }
+        ]
+      }
+    }
+  ]
+}

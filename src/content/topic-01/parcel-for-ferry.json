@@ -1,0 +1,793 @@
+{
+  "schemaVersion": 1,
+  "id": "parcel-for-ferry",
+  "title": "Посылка на паром",
+  "intro": "На причале три лотка. Проверь марку груза.",
+  "estimatedMinutes": 6,
+  "tasks": [
+    {
+      "id": "parcel-for-ferry-01",
+      "genre": "sort-mail",
+      "difficulty": 1,
+      "instruction": "Сверь метку на тубусе с картой",
+      "hint": "Сверь каждую марку с правилом.",
+      "config": {
+        "levels": [
+          {
+            "parcel": {
+              "shape": "triangle",
+              "stripes": 0
+            },
+            "trays": [
+              {
+                "id": "a",
+                "rule": {
+                  "shape": "circle"
+                }
+              },
+              {
+                "id": "b",
+                "rule": {
+                  "shape": "triangle"
+                }
+              },
+              {
+                "id": "c",
+                "rule": {
+                  "shape": "square"
+                }
+              }
+            ],
+            "hint": "Смотри на один признак на табличке."
+          },
+          {
+            "parcel": {
+              "shape": "triangle",
+              "stripes": 0
+            },
+            "trays": [
+              {
+                "id": "a",
+                "rule": {
+                  "shape": "triangle",
+                  "stripes": 2
+                }
+              },
+              {
+                "id": "b",
+                "rule": {
+                  "shape": "triangle",
+                  "stripes": 0
+                }
+              },
+              {
+                "id": "c",
+                "rule": {
+                  "shape": "square",
+                  "stripes": 0
+                }
+              }
+            ],
+            "hint": "Должны подходить форма и полоски."
+          },
+          {
+            "parcel": {
+              "shape": "triangle",
+              "stripes": 0
+            },
+            "trays": [
+              {
+                "id": "a",
+                "rule": {
+                  "notShape": "triangle",
+                  "stripes": 0
+                }
+              },
+              {
+                "id": "b",
+                "rule": {
+                  "shape": "triangle",
+                  "notStripes": 2
+                }
+              },
+              {
+                "id": "c",
+                "rule": {
+                  "shape": "triangle",
+                  "stripes": 2
+                }
+              }
+            ],
+            "hint": "Проверь, к чему относится слово «кроме»."
+          }
+        ]
+      }
+    },
+    {
+      "id": "parcel-for-ferry-02",
+      "genre": "sort-mail",
+      "difficulty": 1,
+      "instruction": "Отнеси корзинку с яблоками",
+      "hint": "Сверь каждую марку с правилом.",
+      "config": {
+        "levels": [
+          {
+            "parcel": {
+              "shape": "circle",
+              "stripes": 1
+            },
+            "trays": [
+              {
+                "id": "a",
+                "rule": {
+                  "stripes": 2
+                }
+              },
+              {
+                "id": "b",
+                "rule": {
+                  "stripes": 1
+                }
+              },
+              {
+                "id": "c",
+                "rule": {
+                  "stripes": 0
+                }
+              }
+            ],
+            "hint": "Смотри на один признак на табличке."
+          },
+          {
+            "parcel": {
+              "shape": "circle",
+              "stripes": 1
+            },
+            "trays": [
+              {
+                "id": "a",
+                "rule": {
+                  "shape": "square",
+                  "stripes": 1
+                }
+              },
+              {
+                "id": "b",
+                "rule": {
+                  "shape": "circle",
+                  "stripes": 2
+                }
+              },
+              {
+                "id": "c",
+                "rule": {
+                  "shape": "circle",
+                  "stripes": 1
+                }
+              }
+            ],
+            "hint": "Должны подходить форма и полоски."
+          },
+          {
+            "parcel": {
+              "shape": "circle",
+              "stripes": 1
+            },
+            "trays": [
+              {
+                "id": "a",
+                "rule": {
+                  "shape": "circle",
+                  "notStripes": 1
+                }
+              },
+              {
+                "id": "b",
+                "rule": {
+                  "notShape": "circle",
+                  "stripes": 1
+                }
+              },
+              {
+                "id": "c",
+                "rule": {
+                  "notShape": "triangle",
+                  "stripes": 1
+                }
+              }
+            ],
+            "hint": "Проверь, к чему относится слово «кроме»."
+          }
+        ]
+      }
+    },
+    {
+      "id": "parcel-for-ferry-03",
+      "genre": "sort-mail",
+      "difficulty": 1,
+      "instruction": "Загрузи ящик с мачтовой лентой",
+      "hint": "Сверь каждую марку с правилом.",
+      "config": {
+        "levels": [
+          {
+            "parcel": {
+              "shape": "square",
+              "stripes": 2
+            },
+            "trays": [
+              {
+                "id": "a",
+                "rule": {
+                  "shape": "square"
+                }
+              },
+              {
+                "id": "b",
+                "rule": {
+                  "shape": "star"
+                }
+              },
+              {
+                "id": "c",
+                "rule": {
+                  "shape": "triangle"
+                }
+              }
+            ],
+            "hint": "Смотри на один признак на табличке."
+          },
+          {
+            "parcel": {
+              "shape": "square",
+              "stripes": 2
+            },
+            "trays": [
+              {
+                "id": "a",
+                "rule": {
+                  "shape": "square",
+                  "stripes": 2
+                }
+              },
+              {
+                "id": "b",
+                "rule": {
+                  "shape": "square",
+                  "stripes": 0
+                }
+              },
+              {
+                "id": "c",
+                "rule": {
+                  "shape": "triangle",
+                  "stripes": 2
+                }
+              }
+            ],
+            "hint": "Должны подходить форма и полоски."
+          },
+          {
+            "parcel": {
+              "shape": "square",
+              "stripes": 2
+            },
+            "trays": [
+              {
+                "id": "a",
+                "rule": {
+                  "notShape": "star",
+                  "stripes": 2
+                }
+              },
+              {
+                "id": "b",
+                "rule": {
+                  "shape": "square",
+                  "notStripes": 2
+                }
+              },
+              {
+                "id": "c",
+                "rule": {
+                  "notShape": "square",
+                  "stripes": 2
+                }
+              }
+            ],
+            "hint": "Проверь, к чему относится слово «кроме»."
+          }
+        ]
+      }
+    },
+    {
+      "id": "parcel-for-ferry-04",
+      "genre": "sort-mail",
+      "difficulty": 1,
+      "instruction": "Найди лоток для фонарного стекла",
+      "hint": "Сверь каждую марку с правилом.",
+      "config": {
+        "levels": [
+          {
+            "parcel": {
+              "shape": "triangle",
+              "stripes": 0
+            },
+            "trays": [
+              {
+                "id": "a",
+                "rule": {
+                  "stripes": 2
+                }
+              },
+              {
+                "id": "b",
+                "rule": {
+                  "stripes": 0
+                }
+              },
+              {
+                "id": "c",
+                "rule": {
+                  "stripes": 1
+                }
+              }
+            ],
+            "hint": "Смотри на один признак на табличке."
+          },
+          {
+            "parcel": {
+              "shape": "star",
+              "stripes": 1
+            },
+            "trays": [
+              {
+                "id": "a",
+                "rule": {
+                  "shape": "star",
+                  "stripes": 0
+                }
+              },
+              {
+                "id": "b",
+                "rule": {
+                  "shape": "triangle",
+                  "stripes": 1
+                }
+              },
+              {
+                "id": "c",
+                "rule": {
+                  "shape": "star",
+                  "stripes": 1
+                }
+              }
+            ],
+            "hint": "Должны подходить форма и полоски."
+          },
+          {
+            "parcel": {
+              "shape": "star",
+              "stripes": 1
+            },
+            "trays": [
+              {
+                "id": "a",
+                "rule": {
+                  "shape": "star",
+                  "notStripes": 1
+                }
+              },
+              {
+                "id": "b",
+                "rule": {
+                  "shape": "star",
+                  "notStripes": 0
+                }
+              },
+              {
+                "id": "c",
+                "rule": {
+                  "notShape": "star",
+                  "stripes": 1
+                }
+              }
+            ],
+            "hint": "Проверь, к чему относится слово «кроме»."
+          }
+        ]
+      }
+    },
+    {
+      "id": "parcel-for-ferry-05",
+      "genre": "sort-mail",
+      "difficulty": 1,
+      "instruction": "Проверь метку на свёртке с шарфом",
+      "hint": "Сверь каждую марку с правилом.",
+      "config": {
+        "levels": [
+          {
+            "parcel": {
+              "shape": "triangle",
+              "stripes": 2
+            },
+            "trays": [
+              {
+                "id": "a",
+                "rule": {
+                  "shape": "circle"
+                }
+              },
+              {
+                "id": "b",
+                "rule": {
+                  "shape": "square"
+                }
+              },
+              {
+                "id": "c",
+                "rule": {
+                  "shape": "triangle"
+                }
+              }
+            ],
+            "hint": "Смотри на один признак на табличке."
+          },
+          {
+            "parcel": {
+              "shape": "triangle",
+              "stripes": 2
+            },
+            "trays": [
+              {
+                "id": "a",
+                "rule": {
+                  "shape": "star",
+                  "stripes": 2
+                }
+              },
+              {
+                "id": "b",
+                "rule": {
+                  "shape": "triangle",
+                  "stripes": 2
+                }
+              },
+              {
+                "id": "c",
+                "rule": {
+                  "shape": "triangle",
+                  "stripes": 1
+                }
+              }
+            ],
+            "hint": "Должны подходить форма и полоски."
+          },
+          {
+            "parcel": {
+              "shape": "triangle",
+              "stripes": 2
+            },
+            "trays": [
+              {
+                "id": "a",
+                "rule": {
+                  "shape": "triangle",
+                  "notStripes": 0
+                }
+              },
+              {
+                "id": "b",
+                "rule": {
+                  "notShape": "triangle",
+                  "stripes": 2
+                }
+              },
+              {
+                "id": "c",
+                "rule": {
+                  "shape": "triangle",
+                  "notStripes": 2
+                }
+              }
+            ],
+            "hint": "Проверь, к чему относится слово «кроме»."
+          }
+        ]
+      }
+    },
+    {
+      "id": "parcel-for-ferry-06",
+      "genre": "sort-mail",
+      "difficulty": 1,
+      "instruction": "Уложи набор почтовых штемпелей",
+      "hint": "Сверь каждую марку с правилом.",
+      "config": {
+        "levels": [
+          {
+            "parcel": {
+              "shape": "circle",
+              "stripes": 0
+            },
+            "trays": [
+              {
+                "id": "a",
+                "rule": {
+                  "stripes": 0
+                }
+              },
+              {
+                "id": "b",
+                "rule": {
+                  "stripes": 2
+                }
+              },
+              {
+                "id": "c",
+                "rule": {
+                  "stripes": 1
+                }
+              }
+            ],
+            "hint": "Смотри на один признак на табличке."
+          },
+          {
+            "parcel": {
+              "shape": "circle",
+              "stripes": 0
+            },
+            "trays": [
+              {
+                "id": "a",
+                "rule": {
+                  "shape": "circle",
+                  "stripes": 0
+                }
+              },
+              {
+                "id": "b",
+                "rule": {
+                  "shape": "star",
+                  "stripes": 0
+                }
+              },
+              {
+                "id": "c",
+                "rule": {
+                  "shape": "circle",
+                  "stripes": 1
+                }
+              }
+            ],
+            "hint": "Должны подходить форма и полоски."
+          },
+          {
+            "parcel": {
+              "shape": "circle",
+              "stripes": 0
+            },
+            "trays": [
+              {
+                "id": "a",
+                "rule": {
+                  "notShape": "circle",
+                  "stripes": 0
+                }
+              },
+              {
+                "id": "b",
+                "rule": {
+                  "shape": "circle",
+                  "notStripes": 0
+                }
+              },
+              {
+                "id": "c",
+                "rule": {
+                  "shape": "circle",
+                  "notStripes": 2
+                }
+              }
+            ],
+            "hint": "Проверь, к чему относится слово «кроме»."
+          }
+        ]
+      }
+    },
+    {
+      "id": "parcel-for-ferry-07",
+      "genre": "sort-mail",
+      "difficulty": 1,
+      "instruction": "Сверь новую табличку у трапа",
+      "hint": "Сверь каждую марку с правилом.",
+      "config": {
+        "levels": [
+          {
+            "parcel": {
+              "shape": "square",
+              "stripes": 1
+            },
+            "trays": [
+              {
+                "id": "a",
+                "rule": {
+                  "shape": "circle"
+                }
+              },
+              {
+                "id": "b",
+                "rule": {
+                  "shape": "triangle"
+                }
+              },
+              {
+                "id": "c",
+                "rule": {
+                  "shape": "square"
+                }
+              }
+            ],
+            "hint": "Смотри на один признак на табличке."
+          },
+          {
+            "parcel": {
+              "shape": "square",
+              "stripes": 1
+            },
+            "trays": [
+              {
+                "id": "a",
+                "rule": {
+                  "shape": "square",
+                  "stripes": 2
+                }
+              },
+              {
+                "id": "b",
+                "rule": {
+                  "shape": "square",
+                  "stripes": 1
+                }
+              },
+              {
+                "id": "c",
+                "rule": {
+                  "shape": "triangle",
+                  "stripes": 1
+                }
+              }
+            ],
+            "hint": "Должны подходить форма и полоски."
+          },
+          {
+            "parcel": {
+              "shape": "square",
+              "stripes": 1
+            },
+            "trays": [
+              {
+                "id": "a",
+                "rule": {
+                  "shape": "square",
+                  "notStripes": 1
+                }
+              },
+              {
+                "id": "b",
+                "rule": {
+                  "notShape": "triangle",
+                  "stripes": 1
+                }
+              },
+              {
+                "id": "c",
+                "rule": {
+                  "notShape": "square",
+                  "stripes": 1
+                }
+              }
+            ],
+            "hint": "Проверь, к чему относится слово «кроме»."
+          }
+        ]
+      }
+    },
+    {
+      "id": "parcel-for-ferry-08",
+      "genre": "sort-mail",
+      "difficulty": 1,
+      "instruction": "Отправь последний багаж",
+      "hint": "Сверь каждую марку с правилом.",
+      "config": {
+        "levels": [
+          {
+            "parcel": {
+              "shape": "star",
+              "stripes": 2
+            },
+            "trays": [
+              {
+                "id": "a",
+                "rule": {
+                  "shape": "star"
+                }
+              },
+              {
+                "id": "b",
+                "rule": {
+                  "shape": "square"
+                }
+              },
+              {
+                "id": "c",
+                "rule": {
+                  "shape": "circle"
+                }
+              }
+            ],
+            "hint": "Смотри на один признак на табличке."
+          },
+          {
+            "parcel": {
+              "shape": "star",
+              "stripes": 2
+            },
+            "trays": [
+              {
+                "id": "a",
+                "rule": {
+                  "shape": "circle",
+                  "stripes": 2
+                }
+              },
+              {
+                "id": "b",
+                "rule": {
+                  "shape": "star",
+                  "stripes": 2
+                }
+              },
+              {
+                "id": "c",
+                "rule": {
+                  "shape": "star",
+                  "stripes": 0
+                }
+              }
+            ],
+            "hint": "Должны подходить форма и полоски."
+          },
+          {
+            "parcel": {
+              "shape": "star",
+              "stripes": 2
+            },
+            "trays": [
+              {
+                "id": "a",
+                "rule": {
+                  "notShape": "star",
+                  "stripes": 2
+                }
+              },
+              {
+                "id": "b",
+                "rule": {
+                  "shape": "star",
+                  "notStripes": 1
+                }
+              },
+              {
+                "id": "c",
+                "rule": {
+                  "shape": "star",
+                  "notStripes": 2
+                }
+              }
+            ],
+            "hint": "Проверь, к чему относится слово «кроме»."
+          }
+        ]
+      }
+    }
+  ]
+}

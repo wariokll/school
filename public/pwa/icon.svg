@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+  <title>Почта островов ветра</title>
+  <rect width="512" height="512" fill="#163e54"/>
+  <circle cx="256" cy="256" r="177" fill="#245972"/>
+  <path d="M119 275c38 15 83 11 122-6m-112 41c42 17 89 9 111-2m-88 35c25 8 53 5 75-4" fill="none" stroke="#77c9c1" stroke-width="10" stroke-linecap="round"/>
+  <path d="m166 225 214-77-68 198-50-68-47 31 11-56z" fill="#f3bc61" stroke="#163e54" stroke-width="9" stroke-linejoin="round"/>
+  <path d="m226 253 154-105-118 130-47 31z" fill="#e69a54" stroke="#163e54" stroke-width="9" stroke-linejoin="round"/>
+  <path d="m166 225 214-77-154 105z" fill="#ffe2a6" stroke="#163e54" stroke-width="9" stroke-linejoin="round"/>
+</svg>

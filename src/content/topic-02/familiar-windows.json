@@ -1,0 +1,777 @@
+{
+  "schemaVersion": 1,
+  "id": "familiar-windows",
+  "title": "Знакомые окна",
+  "intro": "Во дворе украшают окна. Даже если свет не погас, рисунок мог поменяться. Сравни два показа.",
+  "estimatedMinutes": 8,
+  "tasks": [
+    {
+      "id": "familiar-windows-01",
+      "genre": "find-change",
+      "difficulty": 1,
+      "instruction": "Открытки у ворот",
+      "hint": "Сравни значки в окнах с одинаковыми номерами.",
+      "config": {
+        "levels": [
+          {
+            "windows": [
+              {
+                "id": "a",
+                "before": "candle",
+                "after": "star"
+              },
+              {
+                "id": "b",
+                "before": "lantern",
+                "after": "lantern"
+              },
+              {
+                "id": "c",
+                "before": "dark",
+                "after": "dark"
+              }
+            ],
+            "hint": "Посмотри, какой значок был на каждом окне."
+          },
+          {
+            "windows": [
+              {
+                "id": "a",
+                "before": "star",
+                "after": "star"
+              },
+              {
+                "id": "b",
+                "before": "dark",
+                "after": "dark"
+              },
+              {
+                "id": "c",
+                "before": "lantern",
+                "after": "lantern"
+              },
+              {
+                "id": "d",
+                "before": "candle",
+                "after": "star"
+              },
+              {
+                "id": "e",
+                "before": "candle",
+                "after": "candle"
+              }
+            ],
+            "hint": "Если видишь две звезды, проверь каждую на её месте."
+          },
+          {
+            "windows": [
+              {
+                "id": "a",
+                "before": "candle",
+                "after": "star"
+              },
+              {
+                "id": "b",
+                "before": "star",
+                "after": "candle"
+              },
+              {
+                "id": "c",
+                "before": "lantern",
+                "after": "lantern"
+              },
+              {
+                "id": "d",
+                "before": "candle",
+                "after": "candle"
+              },
+              {
+                "id": "e",
+                "before": "dark",
+                "after": "dark"
+              },
+              {
+                "id": "f",
+                "before": "dark",
+                "after": "dark"
+              }
+            ],
+            "hint": "Даже если знакомые значки остались, проверь, на своих ли они местах."
+          }
+        ]
+      }
+    },
+    {
+      "id": "familiar-windows-02",
+      "genre": "find-change",
+      "difficulty": 1,
+      "instruction": "Гирлянда над крыльцом",
+      "hint": "Смотри на рисунок, а не только на то, светло ли в окне.",
+      "config": {
+        "levels": [
+          {
+            "windows": [
+              {
+                "id": "a",
+                "before": "candle",
+                "after": "candle"
+              },
+              {
+                "id": "b",
+                "before": "lantern",
+                "after": "star"
+              },
+              {
+                "id": "c",
+                "before": "lantern",
+                "after": "lantern"
+              }
+            ],
+            "hint": "Два одинаковых значка могут перестать быть парой."
+          },
+          {
+            "windows": [
+              {
+                "id": "a",
+                "before": "lantern",
+                "after": "lantern"
+              },
+              {
+                "id": "b",
+                "before": "star",
+                "after": "star"
+              },
+              {
+                "id": "c",
+                "before": "lantern",
+                "after": "lantern"
+              },
+              {
+                "id": "d",
+                "before": "candle",
+                "after": "candle"
+              },
+              {
+                "id": "e",
+                "before": "dark",
+                "after": "star"
+              }
+            ],
+            "hint": "Одно окно могло засветиться, пока в других ничего не менялось."
+          },
+          {
+            "windows": [
+              {
+                "id": "a",
+                "before": "lantern",
+                "after": "star"
+              },
+              {
+                "id": "b",
+                "before": "candle",
+                "after": "candle"
+              },
+              {
+                "id": "c",
+                "before": "dark",
+                "after": "dark"
+              },
+              {
+                "id": "d",
+                "before": "star",
+                "after": "star"
+              },
+              {
+                "id": "e",
+                "before": "lantern",
+                "after": "candle"
+              },
+              {
+                "id": "f",
+                "before": "star",
+                "after": "star"
+              }
+            ],
+            "hint": "Не останавливайся на первом изменении. У другого окна тоже мог смениться значок."
+          }
+        ]
+      }
+    },
+    {
+      "id": "familiar-windows-03",
+      "genre": "find-change",
+      "difficulty": 1,
+      "instruction": "Соседи за ставнями",
+      "hint": "Одинаковые рисунки в разных окнах сравнивай отдельно.",
+      "config": {
+        "levels": [
+          {
+            "windows": [
+              {
+                "id": "a",
+                "before": "star",
+                "after": "star"
+              },
+              {
+                "id": "b",
+                "before": "candle",
+                "after": "candle"
+              },
+              {
+                "id": "c",
+                "before": "star",
+                "after": "lantern"
+              }
+            ],
+            "hint": "У двух одинаковых значков разные номера окон."
+          },
+          {
+            "windows": [
+              {
+                "id": "a",
+                "before": "candle",
+                "after": "lantern"
+              },
+              {
+                "id": "b",
+                "before": "candle",
+                "after": "candle"
+              },
+              {
+                "id": "c",
+                "before": "lantern",
+                "after": "lantern"
+              },
+              {
+                "id": "d",
+                "before": "star",
+                "after": "star"
+              },
+              {
+                "id": "e",
+                "before": "star",
+                "after": "star"
+              }
+            ],
+            "hint": "Если значок теперь совпадает с соседним, всё равно проверь, что было раньше."
+          },
+          {
+            "windows": [
+              {
+                "id": "a",
+                "before": "lantern",
+                "after": "lantern"
+              },
+              {
+                "id": "b",
+                "before": "star",
+                "after": "candle"
+              },
+              {
+                "id": "c",
+                "before": "dark",
+                "after": "dark"
+              },
+              {
+                "id": "d",
+                "before": "star",
+                "after": "candle"
+              },
+              {
+                "id": "e",
+                "before": "candle",
+                "after": "candle"
+              },
+              {
+                "id": "f",
+                "before": "lantern",
+                "after": "lantern"
+              }
+            ],
+            "hint": "Сравни одинаковые значки по одному, чтобы не спутать их места."
+          }
+        ]
+      }
+    },
+    {
+      "id": "familiar-windows-04",
+      "genre": "find-change",
+      "difficulty": 1,
+      "instruction": "Рисунки на стекле",
+      "hint": "Запомни не только значок, но и номер окна.",
+      "config": {
+        "levels": [
+          {
+            "windows": [
+              {
+                "id": "a",
+                "before": "lantern",
+                "after": "candle"
+              },
+              {
+                "id": "b",
+                "before": "star",
+                "after": "star"
+              },
+              {
+                "id": "c",
+                "before": "candle",
+                "after": "candle"
+              }
+            ],
+            "hint": "Совпадение значков во втором показе не значит, что оба окна остались прежними."
+          },
+          {
+            "windows": [
+              {
+                "id": "a",
+                "before": "dark",
+                "after": "dark"
+              },
+              {
+                "id": "b",
+                "before": "lantern",
+                "after": "lantern"
+              },
+              {
+                "id": "c",
+                "before": "star",
+                "after": "candle"
+              },
+              {
+                "id": "d",
+                "before": "candle",
+                "after": "candle"
+              },
+              {
+                "id": "e",
+                "before": "lantern",
+                "after": "lantern"
+              }
+            ],
+            "hint": "Найди номер каждого похожего окна и сравни его с первым показом."
+          },
+          {
+            "windows": [
+              {
+                "id": "a",
+                "before": "lantern",
+                "after": "lantern"
+              },
+              {
+                "id": "b",
+                "before": "candle",
+                "after": "candle"
+              },
+              {
+                "id": "c",
+                "before": "candle",
+                "after": "candle"
+              },
+              {
+                "id": "d",
+                "before": "lantern",
+                "after": "star"
+              },
+              {
+                "id": "e",
+                "before": "star",
+                "after": "lantern"
+              },
+              {
+                "id": "f",
+                "before": "star",
+                "after": "star"
+              }
+            ],
+            "hint": "Проверь, не обменялись ли два окна знакомыми значками."
+          }
+        ]
+      }
+    },
+    {
+      "id": "familiar-windows-05",
+      "genre": "find-change",
+      "difficulty": 1,
+      "instruction": "Две полки для открыток",
+      "hint": "Иди от первого окна к последнему, не пропускай одинаковые.",
+      "config": {
+        "levels": [
+          {
+            "windows": [
+              {
+                "id": "a",
+                "before": "star",
+                "after": "star"
+              },
+              {
+                "id": "b",
+                "before": "dark",
+                "after": "star"
+              },
+              {
+                "id": "c",
+                "before": "lantern",
+                "after": "lantern"
+              }
+            ],
+            "hint": "Если в окне было темно, посмотри, не появился ли там значок."
+          },
+          {
+            "windows": [
+              {
+                "id": "a",
+                "before": "candle",
+                "after": "candle"
+              },
+              {
+                "id": "b",
+                "before": "star",
+                "after": "star"
+              },
+              {
+                "id": "c",
+                "before": "dark",
+                "after": "dark"
+              },
+              {
+                "id": "d",
+                "before": "lantern",
+                "after": "star"
+              },
+              {
+                "id": "e",
+                "before": "star",
+                "after": "star"
+              }
+            ],
+            "hint": "Проверь каждое окно, даже если его новый значок уже встречался."
+          },
+          {
+            "windows": [
+              {
+                "id": "a",
+                "before": "candle",
+                "after": "lantern"
+              },
+              {
+                "id": "b",
+                "before": "star",
+                "after": "star"
+              },
+              {
+                "id": "c",
+                "before": "dark",
+                "after": "dark"
+              },
+              {
+                "id": "d",
+                "before": "star",
+                "after": "star"
+              },
+              {
+                "id": "e",
+                "before": "lantern",
+                "after": "lantern"
+              },
+              {
+                "id": "f",
+                "before": "lantern",
+                "after": "candle"
+              }
+            ],
+            "hint": "Сначала сравни первые три окна, потом последние три."
+          }
+        ]
+      }
+    },
+    {
+      "id": "familiar-windows-06",
+      "genre": "find-change",
+      "difficulty": 1,
+      "instruction": "Окошки мастерской",
+      "hint": "Второй показ можно сравнивать с первым сколько нужно.",
+      "config": {
+        "levels": [
+          {
+            "windows": [
+              {
+                "id": "a",
+                "before": "dark",
+                "after": "dark"
+              },
+              {
+                "id": "b",
+                "before": "lantern",
+                "after": "lantern"
+              },
+              {
+                "id": "c",
+                "before": "star",
+                "after": "candle"
+              }
+            ],
+            "hint": "Скажи про себя, что было в каждом окне."
+          },
+          {
+            "windows": [
+              {
+                "id": "a",
+                "before": "star",
+                "after": "star"
+              },
+              {
+                "id": "b",
+                "before": "lantern",
+                "after": "candle"
+              },
+              {
+                "id": "c",
+                "before": "candle",
+                "after": "candle"
+              },
+              {
+                "id": "d",
+                "before": "candle",
+                "after": "candle"
+              },
+              {
+                "id": "e",
+                "before": "dark",
+                "after": "dark"
+              }
+            ],
+            "hint": "У похожих окон разные номера. Сверяй их по одному."
+          },
+          {
+            "windows": [
+              {
+                "id": "a",
+                "before": "dark",
+                "after": "dark"
+              },
+              {
+                "id": "b",
+                "before": "candle",
+                "after": "lantern"
+              },
+              {
+                "id": "c",
+                "before": "lantern",
+                "after": "lantern"
+              },
+              {
+                "id": "d",
+                "before": "star",
+                "after": "star"
+              },
+              {
+                "id": "e",
+                "before": "star",
+                "after": "star"
+              },
+              {
+                "id": "f",
+                "before": "lantern",
+                "after": "candle"
+              }
+            ],
+            "hint": "Можно проверить один кусочек ряда, затем другой."
+          }
+        ]
+      }
+    },
+    {
+      "id": "familiar-windows-07",
+      "genre": "find-change",
+      "difficulty": 1,
+      "instruction": "Не считай значки",
+      "hint": "Сравни значки по местам, а не по общему числу.",
+      "config": {
+        "levels": [
+          {
+            "windows": [
+              {
+                "id": "a",
+                "before": "candle",
+                "after": "candle"
+              },
+              {
+                "id": "b",
+                "before": "lantern",
+                "after": "lantern"
+              },
+              {
+                "id": "c",
+                "before": "candle",
+                "after": "star"
+              }
+            ],
+            "hint": "Запомни, на каких местах стоят одинаковые значки."
+          },
+          {
+            "windows": [
+              {
+                "id": "a",
+                "before": "lantern",
+                "after": "lantern"
+              },
+              {
+                "id": "b",
+                "before": "candle",
+                "after": "candle"
+              },
+              {
+                "id": "c",
+                "before": "star",
+                "after": "star"
+              },
+              {
+                "id": "d",
+                "before": "star",
+                "after": "star"
+              },
+              {
+                "id": "e",
+                "before": "lantern",
+                "after": "candle"
+              }
+            ],
+            "hint": "Общее число светлых окон не подскажет, какое изменилось."
+          },
+          {
+            "windows": [
+              {
+                "id": "a",
+                "before": "star",
+                "after": "candle"
+              },
+              {
+                "id": "b",
+                "before": "lantern",
+                "after": "lantern"
+              },
+              {
+                "id": "c",
+                "before": "dark",
+                "after": "star"
+              },
+              {
+                "id": "d",
+                "before": "candle",
+                "after": "candle"
+              },
+              {
+                "id": "e",
+                "before": "candle",
+                "after": "candle"
+              },
+              {
+                "id": "f",
+                "before": "lantern",
+                "after": "lantern"
+              }
+            ],
+            "hint": "Сколько значков знакомы тебе? Важно не это, а где они были."
+          }
+        ]
+      }
+    },
+    {
+      "id": "familiar-windows-08",
+      "genre": "find-change",
+      "difficulty": 1,
+      "instruction": "Последний обход",
+      "hint": "Пройдись по всем номерам ещё раз перед ответом.",
+      "config": {
+        "levels": [
+          {
+            "windows": [
+              {
+                "id": "a",
+                "before": "lantern",
+                "after": "star"
+              },
+              {
+                "id": "b",
+                "before": "candle",
+                "after": "candle"
+              },
+              {
+                "id": "c",
+                "before": "dark",
+                "after": "dark"
+              }
+            ],
+            "hint": "Проверь и те окна, в которых свет не погас."
+          },
+          {
+            "windows": [
+              {
+                "id": "a",
+                "before": "star",
+                "after": "candle"
+              },
+              {
+                "id": "b",
+                "before": "lantern",
+                "after": "lantern"
+              },
+              {
+                "id": "c",
+                "before": "star",
+                "after": "star"
+              },
+              {
+                "id": "d",
+                "before": "candle",
+                "after": "candle"
+              },
+              {
+                "id": "e",
+                "before": "lantern",
+                "after": "lantern"
+              }
+            ],
+            "hint": "Если все окна светлые, сравни их рисунки."
+          },
+          {
+            "windows": [
+              {
+                "id": "a",
+                "before": "dark",
+                "after": "dark"
+              },
+              {
+                "id": "b",
+                "before": "star",
+                "after": "candle"
+              },
+              {
+                "id": "c",
+                "before": "lantern",
+                "after": "lantern"
+              },
+              {
+                "id": "d",
+                "before": "candle",
+                "after": "candle"
+              },
+              {
+                "id": "e",
+                "before": "star",
+                "after": "candle"
+              },
+              {
+                "id": "f",
+                "before": "lantern",
+                "after": "lantern"
+              }
+            ],
+            "hint": "Отметь оба изменившихся места, даже если один значок повторяется."
+          }
+        ]
+      }
+    }
+  ]
+}

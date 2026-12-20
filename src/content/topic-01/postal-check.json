@@ -1,0 +1,588 @@
+{
+  "schemaVersion": 1,
+  "id": "postal-check",
+  "title": "Проверка почтовых меток",
+  "intro": "Сойка Мята просит тебя сверить восемь почтовых карточек. Сравни каждую подпись с картинкой.",
+  "estimatedMinutes": 5,
+  "tasks": [
+    {
+      "id": "shape",
+      "genre": "truth-check",
+      "difficulty": 1,
+      "instruction": "Рассмотри марку.",
+      "hint": "Прочитай правило и ещё раз посмотри на карточку.",
+      "config": {
+        "levels": [
+          {
+            "board": [
+              {
+                "kind": "circle",
+                "label": "Марка",
+                "variant": "plain"
+              }
+            ],
+            "statement": "Марка круглая.",
+            "answer": true,
+            "hint": "Посмотри на край марки.",
+            "why": "У марки круглый край.",
+            "rule": ""
+          },
+          {
+            "board": [
+              {
+                "kind": "circle",
+                "label": "Марка",
+                "variant": "double"
+              }
+            ],
+            "statement": "Марка круглая, и на ней две полоски.",
+            "answer": true,
+            "hint": "Сверь форму и сосчитай полоски.",
+            "why": "Это круг с двумя полосками.",
+            "rule": ""
+          },
+          {
+            "board": [
+              {
+                "kind": "circle",
+                "label": "Круг",
+                "variant": "double"
+              },
+              {
+                "kind": "triangle",
+                "label": "Треугольник",
+                "variant": "single"
+              }
+            ],
+            "statement": "На круглой марке больше полосок.",
+            "answer": true,
+            "hint": "Посчитай полоски на каждой марке.",
+            "why": "На круглой две полоски, на треугольной одна.",
+            "rule": ""
+          }
+        ]
+      }
+    },
+    {
+      "id": "address",
+      "genre": "truth-check",
+      "difficulty": 1,
+      "instruction": "Проверь адрес.",
+      "hint": "Прочитай правило и ещё раз посмотри на карточку.",
+      "config": {
+        "levels": [
+          {
+            "board": [
+              {
+                "kind": "lantern",
+                "label": "Маяк",
+                "variant": "plain"
+              }
+            ],
+            "statement": "Посылка едет на мельницу.",
+            "answer": false,
+            "hint": "Прочитай ярлык или узнай значок.",
+            "why": "Фонарь и слово «Маяк» указывают на маяк.",
+            "rule": ""
+          },
+          {
+            "board": [
+              {
+                "kind": "circle",
+                "label": "Маяк",
+                "variant": "plain"
+              },
+              {
+                "kind": "triangle",
+                "label": "Мельница",
+                "variant": "plain"
+              }
+            ],
+            "statement": "Посылка с круглой маркой едет на мельницу.",
+            "answer": false,
+            "hint": "Найди круг и прочитай только его адрес.",
+            "why": "У круга подпись «Маяк».",
+            "rule": ""
+          },
+          {
+            "board": [
+              {
+                "kind": "circle",
+                "label": "Сад",
+                "variant": "single"
+              },
+              {
+                "kind": "circle",
+                "label": "Маяк",
+                "variant": "double"
+              },
+              {
+                "kind": "triangle",
+                "label": "Порт",
+                "variant": "single"
+              }
+            ],
+            "statement": "Круг с одной полоской ведёт в порт.",
+            "answer": false,
+            "hint": "Сначала найди круг, потом проверь число полосок.",
+            "why": "Круг с одной полоской ведёт в сад.",
+            "rule": ""
+          }
+        ]
+      }
+    },
+    {
+      "id": "order",
+      "genre": "truth-check",
+      "difficulty": 1,
+      "instruction": "Проверь порядок слева направо.",
+      "hint": "Прочитай правило и ещё раз посмотри на карточку.",
+      "config": {
+        "levels": [
+          {
+            "board": [
+              {
+                "kind": "circle",
+                "label": "",
+                "variant": "plain"
+              },
+              {
+                "kind": "star",
+                "label": "",
+                "variant": "plain"
+              }
+            ],
+            "statement": "Звезда стоит первой.",
+            "answer": false,
+            "hint": "Начни с левого края.",
+            "why": "Первым стоит круг.",
+            "rule": ""
+          },
+          {
+            "board": [
+              {
+                "kind": "circle",
+                "label": "",
+                "variant": "plain"
+              },
+              {
+                "kind": "star",
+                "label": "",
+                "variant": "plain"
+              },
+              {
+                "kind": "square",
+                "label": "",
+                "variant": "plain"
+              }
+            ],
+            "statement": "Сразу после круга стоит квадрат.",
+            "answer": false,
+            "hint": "Проверь только ближайшего соседа справа от круга.",
+            "why": "После круга сразу стоит звезда.",
+            "rule": ""
+          },
+          {
+            "board": [
+              {
+                "kind": "circle",
+                "label": "",
+                "variant": "plain"
+              },
+              {
+                "kind": "star",
+                "label": "",
+                "variant": "plain"
+              },
+              {
+                "kind": "square",
+                "label": "",
+                "variant": "plain"
+              },
+              {
+                "kind": "circle",
+                "label": "",
+                "variant": "plain"
+              }
+            ],
+            "statement": "Между двумя кругами стоят звезда и квадрат.",
+            "answer": true,
+            "hint": "Найди оба круга, затем посмотри между ними.",
+            "why": "Звезда и квадрат находятся между кругами.",
+            "rule": ""
+          }
+        ]
+      }
+    },
+    {
+      "id": "tray",
+      "genre": "truth-check",
+      "difficulty": 1,
+      "instruction": "Сверь марку с правилом лотка.",
+      "hint": "Прочитай правило и ещё раз посмотри на карточку.",
+      "config": {
+        "levels": [
+          {
+            "board": [
+              {
+                "kind": "circle",
+                "label": "Марка",
+                "variant": "plain"
+              }
+            ],
+            "statement": "Эта марка подходит.",
+            "answer": true,
+            "hint": "Сравни форму марки с правилом.",
+            "why": "Марка круглая.",
+            "rule": "Берём только круглые марки."
+          },
+          {
+            "board": [
+              {
+                "kind": "circle",
+                "label": "Марка",
+                "variant": "single"
+              }
+            ],
+            "statement": "Эта марка подходит.",
+            "answer": false,
+            "hint": "Сверь и форму, и число полосок.",
+            "why": "Полоска одна, а нужно две.",
+            "rule": "Берём только круг с двумя полосками."
+          },
+          {
+            "board": [
+              {
+                "kind": "triangle",
+                "label": "Марка",
+                "variant": "double"
+              }
+            ],
+            "statement": "Эта марка подходит.",
+            "answer": true,
+            "hint": "В правиле два условия. Убедись, что оба выполнены.",
+            "why": "Это не круг, и полосок ровно две.",
+            "rule": "Марка не круглая, и на ней ровно две полоски."
+          }
+        ]
+      }
+    },
+    {
+      "id": "path",
+      "genre": "truth-check",
+      "difficulty": 1,
+      "instruction": "Проверь путь слева направо.",
+      "hint": "Прочитай правило и ещё раз посмотри на карточку.",
+      "config": {
+        "levels": [
+          {
+            "board": [
+              {
+                "kind": "dock",
+                "label": "Причал",
+                "variant": "plain"
+              },
+              {
+                "kind": "bridge",
+                "label": "Мост",
+                "variant": "plain"
+              },
+              {
+                "kind": "lantern",
+                "label": "Маяк",
+                "variant": "plain"
+              }
+            ],
+            "statement": "Первый шаг с причала ведёт прямо к маяку.",
+            "answer": false,
+            "hint": "Первый шаг ведёт только к соседней остановке.",
+            "why": "Сразу после причала идёт мост.",
+            "rule": ""
+          },
+          {
+            "board": [
+              {
+                "kind": "dock",
+                "label": "Причал",
+                "variant": "plain"
+              },
+              {
+                "kind": "bridge",
+                "label": "Мост",
+                "variant": "plain"
+              },
+              {
+                "kind": "lantern",
+                "label": "Маяк",
+                "variant": "plain"
+              },
+              {
+                "kind": "leaf",
+                "label": "Сад",
+                "variant": "plain"
+              }
+            ],
+            "statement": "От причала до маяка два шага.",
+            "answer": true,
+            "hint": "Считай переходы, а не таблички.",
+            "why": "Первый шаг к мосту, второй к маяку.",
+            "rule": ""
+          },
+          {
+            "board": [
+              {
+                "kind": "dock",
+                "label": "Причал",
+                "variant": "plain"
+              },
+              {
+                "kind": "bridge",
+                "label": "Мост",
+                "variant": "plain"
+              },
+              {
+                "kind": "lantern",
+                "label": "Маяк",
+                "variant": "plain"
+              },
+              {
+                "kind": "leaf",
+                "label": "Сад",
+                "variant": "plain"
+              }
+            ],
+            "statement": "От моста до сада столько же шагов, сколько от причала до маяка.",
+            "answer": true,
+            "hint": "Отдельно сосчитай переходы на каждом отрезке.",
+            "why": "И от моста до сада, и от причала до маяка по два шага.",
+            "rule": ""
+          }
+        ]
+      }
+    },
+    {
+      "id": "lights",
+      "genre": "truth-check",
+      "difficulty": 1,
+      "instruction": "Посмотри на маячки.",
+      "hint": "Прочитай правило и ещё раз посмотри на карточку.",
+      "config": {
+        "levels": [
+          {
+            "board": [
+              {
+                "kind": "lantern",
+                "label": "Горит",
+                "variant": "lit"
+              },
+              {
+                "kind": "lantern",
+                "label": "Не горит",
+                "variant": "plain"
+              }
+            ],
+            "statement": "Горит только первый маячок.",
+            "answer": true,
+            "hint": "Посмотри, у какого маячка есть лучи.",
+            "why": "Лучи есть у первого, у второго лучей нет.",
+            "rule": ""
+          },
+          {
+            "board": [
+              {
+                "kind": "lantern",
+                "label": "Горит",
+                "variant": "lit"
+              },
+              {
+                "kind": "lantern",
+                "label": "Не горит",
+                "variant": "plain"
+              },
+              {
+                "kind": "lantern",
+                "label": "Горит",
+                "variant": "lit"
+              }
+            ],
+            "statement": "Два горящих маячка стоят рядом.",
+            "answer": false,
+            "hint": "Между лучами ничего не должно быть.",
+            "why": "Между горящими есть погашенный маячок.",
+            "rule": ""
+          },
+          {
+            "board": [
+              {
+                "kind": "lantern",
+                "label": "Горит",
+                "variant": "lit"
+              },
+              {
+                "kind": "lantern",
+                "label": "Не горит",
+                "variant": "plain"
+              },
+              {
+                "kind": "lantern",
+                "label": "Горит",
+                "variant": "lit"
+              },
+              {
+                "kind": "lantern",
+                "label": "Горит",
+                "variant": "lit"
+              }
+            ],
+            "statement": "Горящих маячков ровно вдвое больше.",
+            "answer": false,
+            "hint": "Сначала отдельно сосчитай горящие и погашенные.",
+            "why": "Три горят, один не горит. Три не равно двум.",
+            "rule": ""
+          }
+        ]
+      }
+    },
+    {
+      "id": "boat",
+      "genre": "truth-check",
+      "difficulty": 1,
+      "instruction": "Сверь марку с правилом лодки.",
+      "hint": "Прочитай правило и ещё раз посмотри на карточку.",
+      "config": {
+        "levels": [
+          {
+            "board": [
+              {
+                "kind": "star",
+                "label": "Марка",
+                "variant": "plain"
+              }
+            ],
+            "statement": "Марка подходит для этой лодки.",
+            "answer": true,
+            "hint": "Найди знак, о котором говорит правило.",
+            "why": "У этой марки форма звезды.",
+            "rule": "Берём марки со звездой."
+          },
+          {
+            "board": [
+              {
+                "kind": "star",
+                "label": "Марка",
+                "variant": "plain"
+              }
+            ],
+            "statement": "Марка подходит для этой лодки.",
+            "answer": true,
+            "hint": "После проверки формы посмотри, есть ли полоски.",
+            "why": "Это звезда без полосок.",
+            "rule": "Берём марки со звездой без полосок."
+          },
+          {
+            "board": [
+              {
+                "kind": "star",
+                "label": "Марка",
+                "variant": "single"
+              }
+            ],
+            "statement": "Марка подходит для этой лодки.",
+            "answer": false,
+            "hint": "Разрешён ли только один признак, или нужны оба?",
+            "why": "Звезда есть, но у неё одна полоска.",
+            "rule": "Берём только звёзды без полосок."
+          }
+        ]
+      }
+    },
+    {
+      "id": "shelf",
+      "genre": "truth-check",
+      "difficulty": 1,
+      "instruction": "Взгляни на полку почты.",
+      "hint": "Прочитай правило и ещё раз посмотри на карточку.",
+      "config": {
+        "levels": [
+          {
+            "board": [
+              {
+                "kind": "mail",
+                "label": "",
+                "variant": "plain"
+              },
+              {
+                "kind": "mail",
+                "label": "",
+                "variant": "plain"
+              },
+              {
+                "kind": "mail",
+                "label": "",
+                "variant": "plain"
+              }
+            ],
+            "statement": "На полке два конверта.",
+            "answer": false,
+            "hint": "Посчитай конверты по одному.",
+            "why": "Конвертов три.",
+            "rule": ""
+          },
+          {
+            "board": [
+              {
+                "kind": "circle",
+                "label": "Конверт",
+                "variant": "plain"
+              },
+              {
+                "kind": "circle",
+                "label": "Конверт",
+                "variant": "plain"
+              },
+              {
+                "kind": "star",
+                "label": "Конверт",
+                "variant": "plain"
+              }
+            ],
+            "statement": "Круглых марок на одну больше, чем звёзд.",
+            "answer": true,
+            "hint": "Посчитай круги и звёзды по отдельности.",
+            "why": "Кругов два, звезда одна: разница один.",
+            "rule": ""
+          },
+          {
+            "board": [
+              {
+                "kind": "circle",
+                "label": "Конверт",
+                "variant": "plain"
+              },
+              {
+                "kind": "square",
+                "label": "Конверт",
+                "variant": "plain"
+              },
+              {
+                "kind": "star",
+                "label": "Конверт",
+                "variant": "plain"
+              },
+              {
+                "kind": "star",
+                "label": "Конверт",
+                "variant": "plain"
+              }
+            ],
+            "statement": "Если убрать одну звезду, круглых и звёздных марок станет поровну.",
+            "answer": true,
+            "hint": "Мысленно убери одну звезду и сравни с кругами.",
+            "why": "Останутся один круг и одна звезда.",
+            "rule": ""
+          }
+        ]
+      }
+    }
+  ]
+}

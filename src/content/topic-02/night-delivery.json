@@ -1,0 +1,537 @@
+{
+  "schemaVersion": 1,
+  "id": "night-delivery",
+  "title": "Ночная доставка",
+  "intro": "Неси почту по двору. У окна сравни два показа, а у маячка повтори порядок огней. Сначала посмотри, какое задание перед тобой.",
+  "estimatedMinutes": 8,
+  "tasks": [
+    {
+      "id": "night-delivery-01",
+      "genre": "find-change",
+      "difficulty": 1,
+      "instruction": "Окна у почтовой лавки",
+      "hint": "У окон важно, что стало другим, а не порядок нажатий.",
+      "config": {
+        "levels": [
+          {
+            "windows": [
+              {
+                "id": "a",
+                "before": "lantern",
+                "after": "lantern"
+              },
+              {
+                "id": "b",
+                "before": "candle",
+                "after": "candle"
+              },
+              {
+                "id": "c",
+                "before": "star",
+                "after": "lantern"
+              }
+            ],
+            "hint": "Сравни одно и то же место в двух показах."
+          },
+          {
+            "windows": [
+              {
+                "id": "a",
+                "before": "star",
+                "after": "star"
+              },
+              {
+                "id": "b",
+                "before": "lantern",
+                "after": "lantern"
+              },
+              {
+                "id": "c",
+                "before": "candle",
+                "after": "candle"
+              },
+              {
+                "id": "d",
+                "before": "lantern",
+                "after": "star"
+              },
+              {
+                "id": "e",
+                "before": "star",
+                "after": "star"
+              }
+            ],
+            "hint": "Два одинаковых новых рисунка не обязательно означают две перемены."
+          },
+          {
+            "windows": [
+              {
+                "id": "a",
+                "before": "star",
+                "after": "star"
+              },
+              {
+                "id": "b",
+                "before": "candle",
+                "after": "candle"
+              },
+              {
+                "id": "c",
+                "before": "lantern",
+                "after": "star"
+              },
+              {
+                "id": "d",
+                "before": "dark",
+                "after": "dark"
+              },
+              {
+                "id": "e",
+                "before": "candle",
+                "after": "lantern"
+              },
+              {
+                "id": "f",
+                "before": "star",
+                "after": "star"
+              }
+            ],
+            "hint": "Сравни рисунки друг с другом только в окнах с одним и тем же номером."
+          }
+        ]
+      }
+    },
+    {
+      "id": "night-delivery-02",
+      "genre": "light-sequence",
+      "difficulty": 1,
+      "instruction": "Сигнал на мостике",
+      "hint": "У огней важен порядок: начни с номера один.",
+      "config": {
+        "levels": [
+          {
+            "sequence": [
+              "blue-square",
+              "green-triangle"
+            ],
+            "hint": "Назови про себя первую и вторую форму."
+          },
+          {
+            "sequence": [
+              "blue-square",
+              "violet-star",
+              "green-triangle"
+            ],
+            "hint": "Вспомни, какой знак стоял между первым и последним."
+          },
+          {
+            "sequence": [
+              "blue-square",
+              "violet-star",
+              "green-triangle",
+              "green-triangle",
+              "blue-square"
+            ],
+            "hint": "Запомни, где среди разных огней стояла одинаковая пара."
+          }
+        ]
+      }
+    },
+    {
+      "id": "night-delivery-03",
+      "genre": "find-change",
+      "difficulty": 1,
+      "instruction": "Сумка у боковой двери",
+      "hint": "Проверь, что изменилось, а что осталось на месте.",
+      "config": {
+        "levels": [
+          {
+            "windows": [
+              {
+                "id": "a",
+                "before": "star",
+                "after": "dark"
+              },
+              {
+                "id": "b",
+                "before": "candle",
+                "after": "candle"
+              },
+              {
+                "id": "c",
+                "before": "candle",
+                "after": "candle"
+              }
+            ],
+            "hint": "Проверь, не пропал ли какой-нибудь знак."
+          },
+          {
+            "windows": [
+              {
+                "id": "a",
+                "before": "candle",
+                "after": "candle"
+              },
+              {
+                "id": "b",
+                "before": "lantern",
+                "after": "dark"
+              },
+              {
+                "id": "c",
+                "before": "star",
+                "after": "star"
+              },
+              {
+                "id": "d",
+                "before": "dark",
+                "after": "dark"
+              },
+              {
+                "id": "e",
+                "before": "lantern",
+                "after": "lantern"
+              }
+            ],
+            "hint": "Если видишь два тёмных окна, сравни с первым показом каждое."
+          },
+          {
+            "windows": [
+              {
+                "id": "a",
+                "before": "lantern",
+                "after": "lantern"
+              },
+              {
+                "id": "b",
+                "before": "star",
+                "after": "star"
+              },
+              {
+                "id": "c",
+                "before": "candle",
+                "after": "star"
+              },
+              {
+                "id": "d",
+                "before": "dark",
+                "after": "dark"
+              },
+              {
+                "id": "e",
+                "before": "candle",
+                "after": "candle"
+              },
+              {
+                "id": "f",
+                "before": "lantern",
+                "after": "dark"
+              }
+            ],
+            "hint": "Назови про себя старый и новый рисунок в каждом найденном окне."
+          }
+        ]
+      }
+    },
+    {
+      "id": "night-delivery-04",
+      "genre": "light-sequence",
+      "difficulty": 1,
+      "instruction": "Сигнал у забора",
+      "hint": "У маячка выбери все показанные огни по порядку.",
+      "config": {
+        "levels": [
+          {
+            "sequence": [
+              "green-triangle",
+              "blue-square"
+            ],
+            "hint": "Не переставляй первый и второй огни."
+          },
+          {
+            "sequence": [
+              "green-triangle",
+              "green-triangle",
+              "violet-star"
+            ],
+            "hint": "Запомни, сколько мест занял первый знак."
+          },
+          {
+            "sequence": [
+              "green-triangle",
+              "green-triangle",
+              "amber-circle",
+              "blue-square",
+              "violet-star"
+            ],
+            "hint": "Скажи про себя короткими частями: сначала начало цепочки, потом конец."
+          }
+        ]
+      }
+    },
+    {
+      "id": "night-delivery-05",
+      "genre": "find-change",
+      "difficulty": 1,
+      "instruction": "Свет на ступеньках",
+      "hint": "Смотри на значок и его место, а не на счёт огней.",
+      "config": {
+        "levels": [
+          {
+            "windows": [
+              {
+                "id": "a",
+                "before": "candle",
+                "after": "candle"
+              },
+              {
+                "id": "b",
+                "before": "star",
+                "after": "candle"
+              },
+              {
+                "id": "c",
+                "before": "lantern",
+                "after": "lantern"
+              }
+            ],
+            "hint": "Проверь оба окна с одинаковым новым значком."
+          },
+          {
+            "windows": [
+              {
+                "id": "a",
+                "before": "dark",
+                "after": "dark"
+              },
+              {
+                "id": "b",
+                "before": "lantern",
+                "after": "lantern"
+              },
+              {
+                "id": "c",
+                "before": "candle",
+                "after": "candle"
+              },
+              {
+                "id": "d",
+                "before": "star",
+                "after": "star"
+              },
+              {
+                "id": "e",
+                "before": "lantern",
+                "after": "candle"
+              }
+            ],
+            "hint": "Проверь, не сменился ли рисунок в окне, которое и раньше светилось."
+          },
+          {
+            "windows": [
+              {
+                "id": "a",
+                "before": "candle",
+                "after": "candle"
+              },
+              {
+                "id": "b",
+                "before": "star",
+                "after": "lantern"
+              },
+              {
+                "id": "c",
+                "before": "lantern",
+                "after": "lantern"
+              },
+              {
+                "id": "d",
+                "before": "lantern",
+                "after": "candle"
+              },
+              {
+                "id": "e",
+                "before": "star",
+                "after": "star"
+              },
+              {
+                "id": "f",
+                "before": "dark",
+                "after": "dark"
+              }
+            ],
+            "hint": "Пройди весь ряд по номерам, не останавливаясь на первой перемене."
+          }
+        ]
+      }
+    },
+    {
+      "id": "night-delivery-06",
+      "genre": "light-sequence",
+      "difficulty": 1,
+      "instruction": "Сигнал под навесом",
+      "hint": "Смотри на цепочку слева направо, затем повтори.",
+      "config": {
+        "levels": [
+          {
+            "sequence": [
+              "amber-circle",
+              "violet-star"
+            ],
+            "hint": "Запомни, какая форма ведёт, а какая идёт следом."
+          },
+          {
+            "sequence": [
+              "blue-square",
+              "amber-circle",
+              "blue-square"
+            ],
+            "hint": "Не пропускай последнее место, даже если этот знак уже был."
+          },
+          {
+            "sequence": [
+              "amber-circle",
+              "violet-star",
+              "blue-square",
+              "violet-star",
+              "amber-circle"
+            ],
+            "hint": "Посмотри, совпали ли начало и конец, а потом запомни середину."
+          }
+        ]
+      }
+    },
+    {
+      "id": "night-delivery-07",
+      "genre": "find-change",
+      "difficulty": 1,
+      "instruction": "Перед самой дверью",
+      "hint": "Если сомневаешься, ещё раз посмотри первый набор.",
+      "config": {
+        "levels": [
+          {
+            "windows": [
+              {
+                "id": "a",
+                "before": "lantern",
+                "after": "lantern"
+              },
+              {
+                "id": "b",
+                "before": "lantern",
+                "after": "star"
+              },
+              {
+                "id": "c",
+                "before": "dark",
+                "after": "dark"
+              }
+            ],
+            "hint": "Сверь окна с одинаковыми значками по одному."
+          },
+          {
+            "windows": [
+              {
+                "id": "a",
+                "before": "star",
+                "after": "star"
+              },
+              {
+                "id": "b",
+                "before": "candle",
+                "after": "star"
+              },
+              {
+                "id": "c",
+                "before": "lantern",
+                "after": "lantern"
+              },
+              {
+                "id": "d",
+                "before": "dark",
+                "after": "dark"
+              },
+              {
+                "id": "e",
+                "before": "candle",
+                "after": "candle"
+              }
+            ],
+            "hint": "Посмотри, где знак был с самого начала, а где появился."
+          },
+          {
+            "windows": [
+              {
+                "id": "a",
+                "before": "lantern",
+                "after": "candle"
+              },
+              {
+                "id": "b",
+                "before": "lantern",
+                "after": "lantern"
+              },
+              {
+                "id": "c",
+                "before": "candle",
+                "after": "candle"
+              },
+              {
+                "id": "d",
+                "before": "dark",
+                "after": "dark"
+              },
+              {
+                "id": "e",
+                "before": "star",
+                "after": "star"
+              },
+              {
+                "id": "f",
+                "before": "candle",
+                "after": "lantern"
+              }
+            ],
+            "hint": "Если увидишь знакомый значок в другом месте, проверь оба места."
+          }
+        ]
+      }
+    },
+    {
+      "id": "night-delivery-08",
+      "genre": "light-sequence",
+      "difficulty": 1,
+      "instruction": "Маячок: почта на месте",
+      "hint": "Перед подтверждением проверь порядок и число огней.",
+      "config": {
+        "levels": [
+          {
+            "sequence": [
+              "violet-star",
+              "amber-circle"
+            ],
+            "hint": "Скажи обе формы по порядку перед нажатием."
+          },
+          {
+            "sequence": [
+              "violet-star",
+              "amber-circle",
+              "blue-square"
+            ],
+            "hint": "Сохрани все три места, включая то, что посередине."
+          },
+          {
+            "sequence": [
+              "violet-star",
+              "amber-circle",
+              "green-triangle",
+              "green-triangle",
+              "blue-square"
+            ],
+            "hint": "Когда вспоминаешь одинаковые соседние огни, не сливай их в один."
+          }
+        ]
+      }
+    }
+  ]
+}

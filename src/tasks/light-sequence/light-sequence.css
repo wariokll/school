@@ -1,0 +1,70 @@
+.light-chain__instruction { font-weight: 700; }
+.light-chain__choices, .light-chain__controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .5rem;
+  margin-block: .5rem;
+}
+.light-chain__sequence {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 5.5rem), 1fr));
+  gap: .5rem;
+  padding: 0;
+  margin-block: .75rem;
+  list-style: none;
+}
+.light-chain__token, .light-chain__choice, .light-chain__action {
+  border: 2px solid #264a59;
+  border-radius: .65rem;
+  padding: .5rem;
+  background: #fff;
+  color: #173a47;
+  font: inherit;
+}
+.light-chain__token {
+  position: relative;
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
+}
+.light-chain__number {
+  position: absolute;
+  inset-block-start: .25rem;
+  inset-inline-end: .4rem;
+  font-weight: 700;
+}
+.light-chain__choice, .light-chain__action {
+  min-block-size: 64px;
+  min-inline-size: 64px;
+}
+.light-chain__choice {
+  display: grid;
+  place-items: center;
+  align-content: center;
+}
+.light-chain__icon {
+  display: block;
+  width: 2.5rem;
+  height: 2.5rem;
+  stroke: #1b2532;
+  stroke-width: 2;
+}
+.light-chain__icon--amber-circle { fill: #f1b338; }
+.light-chain__icon--blue-square { fill: #5077dd; }
+.light-chain__icon--green-triangle { fill: #3a9764; }
+.light-chain__icon--violet-star { fill: #ab63cd; }
+.light-chain button:focus-visible {
+  outline: 4px solid #764ac2;
+  outline-offset: 3px;
+  box-shadow: 0 0 0 3px #fff;
+}
+.light-chain button:disabled {
+  border-color: #667780;
+  background: #e9edf0;
+  color: #495c65;
+}
+@media (prefers-reduced-motion: reduce) {
+  .light-chain * {
+    animation: none;
+    transition: none;
+  }
+}
